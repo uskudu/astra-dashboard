@@ -1,0 +1,18 @@
+/* ---- terminal v2 ---- */
+.term .tlines div{white-space:pre-wrap;overflow-wrap:anywhere}
+.tline{display:flex;gap:8px;margin-top:4px;align-items:center}
+.tin{position:relative;flex:1;min-width:0;height:24px}
+.term .tin input{position:absolute;inset:0;z-index:1;width:100%;height:24px;line-height:24px;background:transparent!important;caret-color:var(--acc)}
+.tgh{position:absolute;inset:0;white-space:pre;overflow:hidden;line-height:24px;pointer-events:none}
+.tgh .gv{visibility:hidden}.tgh .gs{color:rgba(255,255,255,.3)}
+.term.py .tp{color:#7ab8ff}.term.py{color:#d6e6ff}
+.qcon{position:fixed;z-index:80;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;resize:both;min-width:360px;min-height:180px;background:rgba(14,12,9,.8);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.14);opacity:0;transform:translateY(-14px) scale(.98);transition:opacity .18s,transform .18s;color:#f3efe7}
+.qcon.show{opacity:1;transform:none}.qcon[hidden]{display:none}
+.qbar{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;cursor:grab;user-select:none;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;flex:none}
+.qbar small{color:rgba(243,239,231,.4)}
+.qcon.drag{transition:none}.qcon.drag .qbar{cursor:grabbing}
+.qdot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.qcon .qbar .x{opacity:1;color:#f3efe7}
+.term.qterm{flex:1;border:0;border-radius:0;height:auto;min-height:0;background:transparent;padding:12px 16px 18px}
+.term::after{display:none}.term{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.04)}
+@media (max-width:600px){.qbar small{display:none}}

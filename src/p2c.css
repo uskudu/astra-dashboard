@@ -1,0 +1,32 @@
+/* ---- phase 2C ---- */
+.kbwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.kbside{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 190px);position:sticky;top:80px}
+.kbl{list-style:none;margin:0;padding:0;display:grid;gap:6px;overflow:auto;scrollbar-width:none}
+.kbi{padding:10px 12px;border-radius:16px;cursor:pointer;display:grid;gap:2px;border:1px solid transparent;transition:.15s}
+.kbi:hover{background:var(--gf)}.kbi.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 18%,transparent),var(--gf));border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.kbmain{display:flex;flex-direction:column;gap:12px;min-height:520px}
+.kbt{font-size:22px!important;height:48px}
+.kbbody{min-height:220px;resize:vertical;font:inherit;line-height:1.55}
+.kbprev{padding:14px 16px;border-radius:18px;background:var(--gf);border:1px solid var(--line);min-height:40px}
+.wl{color:var(--acc);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:3px}.wl.new{opacity:.6;text-decoration-style:dashed}
+.chips .pill.on{background:color-mix(in srgb,var(--acc) 25%,transparent);border-color:var(--acc)}
+.cover{flex:none;border-radius:6px 10px 10px 6px;display:flex;align-items:flex-end;padding:6px;box-sizing:border-box;background:linear-gradient(150deg,hsl(var(--h) 70% 58%),hsl(var(--h) 60% 26%));box-shadow:inset 3px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(0,0,0,.3),0 8px 20px -8px hsl(var(--h) 70% 40%);overflow:hidden}
+.cover span{font-size:9px;line-height:1.15;color:#fff;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bookc{display:flex;gap:14px;align-items:flex-start}
+.quote span{font-style:italic}
+.mapbox{position:relative;width:100%}.mapbox canvas{display:block;width:100%}
+.maptip{position:absolute;z-index:5;padding:8px 12px;border-radius:14px;font-size:13px;max-width:260px;pointer-events:none}
+.news .nc{flex:none;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--gf2);color:var(--mut);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.news a{color:var(--ink);text-decoration:none}.news a:hover{color:var(--acc)}
+.s8{grid-column:span 8}
+.scs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scs.big{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.sc{border-radius:20px;padding:12px 14px;display:grid;gap:2px;position:relative;overflow:hidden}
+.sc span{font-size:12px;color:var(--mut)}.sc b{font-size:28px;font-weight:300;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 50%,transparent)}
+.spk{width:100%;height:30px;display:block}.spk path{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--c))}
+.dot.okd{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.fnd{cursor:pointer;align-items:flex-start}.fnd.on{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 14%,transparent),var(--gf))}
+.rbadge{flex:none;width:62px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:14px;background:color-mix(in srgb,var(--c) calc(var(--r)*55%),transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.rbadge.pos{--c:var(--ok)}.rbadge.neg{--c:var(--bad)}
+.sct .sd{fill:color-mix(in srgb,var(--acc) 55%,transparent);stroke:var(--acc);stroke-width:1}
+@media (max-width:1180px){.s8{grid-column:span 12}}
+@media (max-width:860px){.kbwrap{grid-template-columns:1fr}.kbside{position:static;max-height:none}}
