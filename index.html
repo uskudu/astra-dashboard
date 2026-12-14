@@ -13,9 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Astra">
-<meta name="claude:search" content="Astra is a personal dashboard in a dark liquid-glass style with gold accents. It gathers a focus timer, goals, quick notes, a content pipeline and calendar, prayer times and a terminal. A personal command center or life OS with a command palette, notifications and data export.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Astra is a personal dashboard in a clean dark style with gold accents. It gathers a focus timer, goals, quick notes, a content pipeline and calendar, prayer times and a terminal. A personal command center or life OS with a command palette, notifications and data export.">
 <style>
 :root{--bg:#07070a;--ink:#f3efe7;--mut:rgba(243,239,231,.56);--dim:rgba(243,239,231,.32);--acc:#f5a524;--acc2:#ffd27a;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--hi:rgba(255,255,255,.16);--shadow:rgba(0,0,0,.7);--ok:#4ade80;--bad:#f472b6;--info:#7aa2ff;color-scheme:dark}
 [data-skin=graphite]{--acc:#9fb4d8;--acc2:#dbe6ff}
@@ -24,8 +22,7 @@
 [data-mode=light]{--bg:#e8e5df;--ink:#141416;--mut:rgba(20,20,22,.6);--dim:rgba(20,20,22,.38);--acc:#c47a00;--acc2:#8a5200;--glass:rgba(255,255,255,.5);--glass2:rgba(255,255,255,.75);--line:rgba(0,0,0,.08);--hi:rgba(255,255,255,.9);--shadow:rgba(60,40,10,.18);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 78% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(35% 30% at 12% 88%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),radial-gradient(30% 30% at 50% 50%,rgba(120,140,200,.06),transparent 70%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em}
@@ -33,11 +30,11 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05}
 h2{font-size:20px}
 h3{font-size:15px;font-weight:500}
 .mut{color:var(--mut)}.dim{color:var(--dim)}.acc{color:var(--acc)}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* glass */
-.glass,.card{background:linear-gradient(160deg,var(--glass2),var(--glass) 45%,color-mix(in srgb,var(--glass) 60%,transparent));border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(0,0,0,.25),0 24px 60px -28px var(--shadow);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
-.lite .glass,.lite .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass,.card{background:linear-gradient(160deg,var(--glass2),var(--glass) 45%,color-mix(in srgb,var(--glass) 60%,transparent));border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(0,0,0,.25),0 24px 60px -28px var(--shadow);}
+.lite .glass,.lite .card{}
 .card{position:relative;border-radius:28px;padding:20px;overflow:hidden}
 .card>header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .card>header h2{font-size:18px;flex:1}
@@ -74,7 +71,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .main{padding:0 clamp(14px,3vw,36px) 60px}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:14px 0;background:linear-gradient(var(--bg) 40%,transparent)}
 .search{flex:1;max-width:460px;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 14px;border-radius:999px;cursor:pointer;color:var(--mut)}
-.search kbd{margin-left:auto;font:12px Inter;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.search kbd{margin-left:auto;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
 .badge{position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--acc);color:#1a1205;font-size:10px;display:grid;place-items:center;padding:0 4px}
 .menu-b{display:none}.badge[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
@@ -148,7 +145,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .wk div.t{border-color:var(--acc)}
 .wk b{display:block;font-size:18px;font-weight:400}
 /* terminal */
-.term{background:rgba(0,0,0,.55);border-radius:18px;border:1px solid var(--line);font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#f5d08a;padding:14px;height:240px;overflow-y:auto}
+.term{background:rgba(0,0,0,.55);border-radius:18px;border:1px solid var(--line);font:13px/1.6 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color:#f5d08a;padding:14px;height:240px;overflow-y:auto}
 [data-mode=light] .term{background:#16120b}
 .term.full{height:60vh}
 .term .u{color:#fff}.term .e{color:#ff8a8a}.term .g{color:#8af5b4}.term .d{color:#8b7d63}
@@ -156,11 +153,6 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .term input{background:none;border:0;padding:0;min-height:24px;color:#fff;font:inherit;border-radius:0}
 /* canvas */
 canvas{display:block;width:100%}
-.solar{position:relative;border-radius:22px;overflow:hidden;background:#020205;height:340px;touch-action:none}
-.solar.full{height:min(72vh,720px)}
-.solar canvas{height:100%}
-.solar .ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-radius:999px;font-size:12px}
-.solar .info{position:absolute;top:12px;right:12px;width:240px;border-radius:20px;padding:14px;font-size:13px}
 /* sky */
 .skyb{display:block;height:100%;text-decoration:none;border-radius:28px;padding:20px;min-height:200px;position:relative;overflow:hidden;background:linear-gradient(170deg,#0d1b3a,#20325f 45%,#c86a2a 100%);color:#fff;border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 60px -28px #000;transition:.25s}
 .skyb:hover{transform:translateY(-2px)}
@@ -231,7 +223,6 @@ canvas{display:block;width:100%}
 @container (max-width:640px){.ix{grid-template-columns:minmax(0,1fr)}.ix-a{flex-wrap:nowrap}}
 @container (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container (max-width:330px){.solar:not(.full){height:240px}.solar .ctl .mono.dim{display:none}}
 /* ===== iPhone widget grid ===== */
 .hg{grid-auto-rows:92px;grid-auto-flow:row dense}
 .z-S{grid-column:span 3;grid-row:span 2}.z-M{grid-column:span 6;grid-row:span 2}.z-L{grid-column:span 6;grid-row:span 4}.z-XL{grid-column:span 12;grid-row:span 4}.zf{grid-column:1/-1}
@@ -248,7 +239,6 @@ canvas{display:block;width:100%}
 .hg>[data-w]>.wb{flex:1;min-height:0;overflow:hidden;height:100%}
 .hg>.card>.wb{display:flex;flex-direction:column}
 .hg .ix-t>small{display:none!important}.search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search{min-width:0}@media(max-width:1100px){.search kbd{display:none}}.hg .ix-t .fx{margin-bottom:12px}.hg .stat{min-height:84px;padding:12px 14px}.hg .stat b{font-size:24px}.hg .ix-a svg{width:130px;height:130px}.hg .ix-a>div:first-child{width:130px!important;height:130px!important}
-.solar.fill{height:100%;min-height:0;border-radius:18px}
 .hg .term{height:100%}
 .cen-h{display:flex;align-items:center;justify-content:safe center;gap:14px;height:100%}
 .cen-v{display:flex;flex-direction:column;justify-content:safe center;gap:6px;height:100%}
@@ -298,15 +288,11 @@ input[type=color]{cursor:pointer}
 /* ===== Liquid glass ===== */
 :root{--gf:rgba(255,255,255,.075);--gf2:rgba(255,255,255,.15);--rim:rgba(255,255,255,.6);--rim2:rgba(255,255,255,.12);--gsh:rgba(0,0,0,.5)}
 [data-mode=light]{--ink:#121318;--mut:rgba(18,19,24,.62);--dim:rgba(18,19,24,.4);--gf:rgba(255,255,255,.42);--gf2:rgba(255,255,255,.75);--rim:#fff;--rim2:rgba(255,255,255,.55);--gsh:rgba(40,40,80,.16);--line:rgba(0,0,0,.07);color-scheme:light}
-body::before{inset:-5%;background:radial-gradient(42% 38% at 88% 4%,color-mix(in srgb,var(--w1) 55%,transparent),transparent 70%),radial-gradient(40% 45% at 4% 96%,color-mix(in srgb,var(--w2) 42%,transparent),transparent 70%),radial-gradient(34% 34% at 46% 52%,color-mix(in srgb,var(--w3) 26%,transparent),transparent 72%)}
-body::after{content:"";position:fixed;z-index:-1;inset:-15%;pointer-events:none;background:radial-gradient(16% 20% at 28% 30%,color-mix(in srgb,var(--w1) 34%,transparent),transparent 70%),radial-gradient(20% 18% at 72% 68%,color-mix(in srgb,var(--w3) 30%,transparent),transparent 70%),radial-gradient(14% 14% at 60% 18%,color-mix(in srgb,var(--w2) 26%,transparent),transparent 70%);animation:drift 46s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(7%,-6%) rotate(10deg) scale(1.08)}}
 :where(.btn,.li,.col,.kc,.stat,.cal .d,.wk div,.pr div,.seg,.note,.mod,.gbtn,.search,.dlg,.pal,.toast,.glass,.stg>div){position:relative}
 .card,.glass,.btn,.li,.col,.kc,.stat,.cal .d,.wk div,.pr div,.seg,.pill,.note,.mod,.gbtn,.side,.stg>div,.tl-p{background:linear-gradient(180deg,var(--gf2),var(--gf) 42%,color-mix(in srgb,var(--gf) 80%,transparent));border:1px solid transparent;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.07),inset 0 0 22px rgba(255,255,255,.04),0 12px 32px -14px var(--gsh)}
 .li,.pr div,.wk div,.cal .d,.kc,.stg>div,.seg button.on,.pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px -8px var(--gsh)}
-.card,.side,.glass,.dlg,.pal,.drawer,.toast,.etb,.btn,.gbtn,.search{-webkit-backdrop-filter:blur(30px) saturate(190%) brightness(1.06);backdrop-filter:blur(30px) saturate(190%) brightness(1.06)}
-.lite .card,.lite .side,.lite .glass,.lite .btn,.lite .gbtn,.lite .search{-webkit-backdrop-filter:none;backdrop-filter:none}
-.card::after,.glass::after,.btn::after,.li::after,.col::after,.kc::after,.stat::after,.cal .d::after,.wk div::after,.pr div::after,.seg::after,.note::after,.mod::after,.gbtn::after,.side::after,.stg>div::after,.tl-p::after,.skyb::after,.term::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(145deg,var(--rim),var(--rim2) 26%,transparent 48%,transparent 62%,var(--rim2) 80%,color-mix(in srgb,var(--rim) 55%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:3}
+.card,.side,.glass,.dlg,.pal,.drawer,.toast,.etb,.btn,.gbtn,.search{}
+.lite .card,.lite .side,.lite .glass,.lite .btn,.lite .gbtn,.lite .search{}
 .card{border-radius:30px}
 .side{margin:12px 0 12px 12px;height:calc(100vh - 24px);top:12px;border-radius:30px;border:0}
 .app{grid-template-columns:250px minmax(0,1fr)}
@@ -320,15 +306,14 @@ input,select,textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255
 [data-mode=light] input,[data-mode=light] select,[data-mode=light] textarea{background:rgba(255,255,255,.5);box-shadow:inset 0 2px 5px rgba(0,0,0,.06)}
 .seg{border:0;padding:4px}
 .seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08))}
-.term{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:relative}
+.term{background:rgba(0,0,0,.45);position:relative}
 [data-mode=light] .term{background:rgba(20,16,10,.82)}
 .bar{background:rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
 .ring .bg{stroke:rgba(255,255,255,.09)}
 [data-mode=light] .ring .bg{stroke:rgba(0,0,0,.08)}
 .skyb{border:0;position:relative}
-.solar{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .dlg,.pal{border-radius:30px}
-.ov{background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ov{background:rgba(0,0,0,.25);}
 /* iOS switches */
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:51px;height:31px;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:background .25s}
 [data-mode=light] input[type=checkbox]{background:rgba(120,120,128,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}
@@ -340,7 +325,7 @@ input[type=checkbox]:checked:active::before{transform:translateX(14px)}
 input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* glass dropdowns */
 .gs-native{display:none!important}
-.gsel{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px 0 16px;border-radius:16px;border:0;cursor:pointer;text-align:left;font-size:16px;color:var(--ink);background:linear-gradient(180deg,var(--gf2),var(--gf));box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.06),0 6px 18px -10px var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);position:relative}
+.gsel{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px 0 16px;border-radius:16px;border:0;cursor:pointer;text-align:left;font-size:16px;color:var(--ink);background:linear-gradient(180deg,var(--gf2),var(--gf));box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.06),0 6px 18px -10px var(--gsh);position:relative}
 .row>.gsel{width:auto;min-width:130px}.gsel>span{flex:1}.gsel svg{opacity:.6;width:16px;height:16px}
 .gsel:hover{background:linear-gradient(180deg,rgba(255,255,255,.2),var(--gf))}
 .gmenu{position:fixed;z-index:300;max-height:340px;overflow:auto;padding:6px;border-radius:20px;display:grid;gap:2px;animation:pop .16s cubic-bezier(.2,1.2,.4,1);transform-origin:top;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 24px 60px -12px rgba(0,0,0,.6)}
@@ -416,7 +401,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2
 .msg{display:flex}.msg.me{justify-content:flex-end}
 .bub{max-width:min(78%,640px);padding:10px 14px;border-radius:20px;display:grid;gap:4px}
 .msg.me .bub{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,#fff 0%),color-mix(in srgb,var(--acc) 70%,#000));color:#16110a;border-bottom-right-radius:6px;box-shadow:0 6px 20px -8px var(--acc)}
-.msg.ai .bub{background:linear-gradient(180deg,var(--gf2),var(--gf));border:1px solid var(--line);border-bottom-left-radius:6px;backdrop-filter:blur(20px)}
+.msg.ai .bub{background:linear-gradient(180deg,var(--gf2),var(--gf));border:1px solid var(--line);border-bottom-left-radius:6px;}
 .msg .bub small{font-size:11px}
 .typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:orbbreathe 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
@@ -512,11 +497,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2
 .cover span{font-size:9px;line-height:1.15;color:#fff;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .bookc{display:flex;gap:14px;align-items:flex-start}
 .quote span{font-style:italic}
-.mapbox{position:relative;width:100%}.mapbox canvas{display:block;margin:0 auto}
 .scs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.scs.c4 .sc{padding:10px 12px}.scs.c4 .sc b{font-size:24px}
-.maptip{position:absolute;z-index:5;padding:8px 12px;border-radius:14px;font-size:13px;max-width:260px;pointer-events:none}
-.news .nc{flex:none;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--gf2);color:var(--mut);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.news a{color:var(--ink);text-decoration:none}.news a:hover{color:var(--acc)}
 .s8{grid-column:span 8}
 .scs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scs.big{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .sc{border-radius:20px;padding:12px 14px;display:grid;gap:2px;position:relative;overflow:hidden}
@@ -534,11 +515,11 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2
 .tline{display:flex;gap:8px;margin-top:4px;align-items:center}
 .tin{position:relative;flex:1;min-width:0;height:24px}
 .term .tin input{position:absolute;inset:0;z-index:1;width:100%;height:24px;line-height:24px;background:transparent!important;caret-color:var(--acc)}
-.term .tin input,.term .tin input:focus,.term .tin input:hover{border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;border-radius:0!important;min-height:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.term .tin input,.term .tin input:focus,.term .tin input:hover{border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;border-radius:0!important;min-height:0!important;}
 .tgh{position:absolute;inset:0;white-space:pre;overflow:hidden;line-height:24px;pointer-events:none}
 .tgh .gv{visibility:hidden}.tgh .gs{color:rgba(255,255,255,.3)}
 .term.py .tp{color:#7ab8ff}.term.py{color:#d6e6ff}
-.qcon{position:fixed;z-index:80;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;resize:both;min-width:360px;min-height:180px;background:rgba(14,12,9,.8);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.14);opacity:0;transform:translateY(-14px) scale(.98);transition:opacity .18s,transform .18s;color:#f3efe7}
+.qcon{position:fixed;z-index:80;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;resize:both;min-width:360px;min-height:180px;background:rgba(14,12,9,.8);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.14);opacity:0;transform:translateY(-14px) scale(.98);transition:opacity .18s,transform .18s;color:#f3efe7}
 .qcon.show{opacity:1;transform:none}.qcon[hidden]{display:none}
 .qbar{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;cursor:grab;user-select:none;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;flex:none}
 .qbar small{color:rgba(243,239,231,.4)}
@@ -548,45 +529,43 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2
 .term.qterm{flex:1;border:0;border-radius:0;height:auto;min-height:0;background:transparent;padding:12px 16px 18px}
 .term::after{display:none}.term{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.04)}
 @media (max-width:600px){.qbar small{display:none}}
-/* ===== Liquid glass v2 (2026-12-13): clear, refractive glass over a lit wallpaper ===== */
-:root{--mx:72vw;--my:-240px;--lgf:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 34%,rgba(255,255,255,.012) 70%,rgba(255,255,255,.04));--lgt:color-mix(in srgb,var(--bg) 22%,transparent);--lgw:rgba(255,255,255,.04);--lgo:color-mix(in srgb,var(--bg) 62%,transparent)}
-[data-mode=light]{--lgf:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.18) 38%,rgba(255,255,255,.1) 72%,rgba(255,255,255,.26));--lgt:rgba(255,255,255,.06);--lgw:rgba(255,255,255,.34);--lgo:rgba(250,250,252,.72)}
-body::before{inset:0;background:var(--wall,none) center/cover no-repeat,var(--bg)}
-body::after{display:none}
-/* the chrome layer: sidebar, top controls, widgets. Clear, lightly blurred, lit edges */
-.card,.side,.glass,.etb,.top .search,.top .btn:not(.pri){background:var(--lgf),var(--lgt);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 18px 30px -24px rgba(255,255,255,.28),0 22px 44px -26px rgba(0,0,0,.6),0 2px 8px -3px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(7px) saturate(190%) brightness(1.05);backdrop-filter:blur(7px) saturate(190%) brightness(1.05)}
-[data-mode=light] :is(.card,.side,.glass,.etb,.top .search,.top .btn.glass){box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.7),inset 0 0 0 .5px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.05),0 22px 44px -26px rgba(40,40,90,.28),0 2px 8px -3px rgba(40,40,90,.12)}
-/* things that float over content (menus, dialogs, drawer, toasts) keep a denser frost so text stays readable */
-:is(.dlg,.pal,.drawer,.toast,.gmenu,[data-mode=dark] .gmenu){background:var(--lgf),var(--lgo);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
-/* rim light: a fixed bright spot that follows the pointer, so every edge near it catches the light */
-:is(.card,.side,.glass,.etb,.dlg,.pal,.drawer,.toast,.top .search,.top .btn:not(.pri),.gbtn)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(255,255,255,.95),rgba(255,255,255,0) 72%) fixed,linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.14) 18%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 64%,rgba(255,255,255,.12) 84%,rgba(255,255,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-/* things inside glass are etched into it, not stacked on it */
-:where(.card,.dlg,.side,.drawer,.pal) :is(.stat,.li,.col,.kc,.cal .d,.wk div,.pr div,.note,.mod,.stg>div,.bsec,.lift,.seg,.pill,.tl-p,.acwr,.fx,.sc,.term){background:var(--lgw);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 .5px rgba(255,255,255,.07);-webkit-backdrop-filter:none;backdrop-filter:none}
-:where(.card) :is(.glass,.btn,.gbtn,.seg){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.term{background:rgba(0,0,0,.4)}
-[data-mode=light] :where(.card,.dlg,.side,.drawer,.pal) :is(.stat,.li,.col,.kc,.cal .d,.wk div,.pr div,.note,.mod,.stg>div,.bsec,.lift,.seg,.pill,.tl-p,.acwr,.fx){box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(0,0,0,.05)}
-:where(.card,.dlg,.side,.drawer,.pal) :is(.stat,.li,.col,.kc,.cal .d,.wk div,.pr div,.note,.mod,.stg>div,.seg,.tl-p)::after{opacity:.35}
 :where(.card) .stat{border-radius:20px}
-:where(.card) :is(.btn:not(.pri),.gbtn:not(.big)){background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.08);-webkit-backdrop-filter:none;backdrop-filter:none}
-[data-mode=light] :where(.card) :is(.btn:not(.pri),.gbtn:not(.big)){background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.08)}
-:where(.card) input,:where(.card) select,:where(.card) textarea{background:rgba(0,0,0,.14)}
 .tl-p{border:0}
-.nav.on{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.08)}
-[data-mode=light] .nav.on{background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(0,0,0,.06)}
-.nav:hover{background:rgba(255,255,255,.06)}
-.side{background:var(--lgf),color-mix(in srgb,var(--bg) 30%,transparent)}
-@media(max-width:860px){.side{background:var(--lgf),var(--lgo);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}}
-.ov{background:rgba(0,0,0,.18)}
-.lite :is(.card,.side,.glass,.etb,.top .search,.top .btn){background:var(--lgf),var(--lgo)}
-.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1*clamp(14px,3vw,36px)) -22px;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) 50%,transparent),transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
 .orb:not(.listening):not(.thinking):not(.speaking) i{animation:none!important}
-/* pre-blurred wallpaper for widgets (desktop): no live blur per card */
-.frost #view .card{background:var(--lgf),var(--lgt),var(--wallb) center/cover no-repeat fixed;-webkit-backdrop-filter:none;backdrop-filter:none}
-.frost.lite #view .card{background:var(--lgf),var(--lgo)}
 .set{display:block;columns:2 440px;column-gap:16px}.set>.card{break-inside:avoid;margin:0 0 16px;width:100%}
 @media(max-width:480px){.top #redob{display:none}.top{gap:7px}}
-@media(prefers-reduced-transparency:reduce){:is(.card,.side,.glass,.etb,.top .search,.top .btn:not(.pri)){background:var(--lgf),var(--lgo)}}
-
+/* ===== Solid (2026-12-14): flat opaque surfaces, no blur, no wallpaper, no pointer light. Fast on every device ===== */
+:root{--s1:color-mix(in srgb,var(--bg),#fff 5%);--s2:rgba(255,255,255,.045);--s3:rgba(255,255,255,.1);--sf:color-mix(in srgb,var(--bg),#fff 8%);--bd:rgba(255,255,255,.07);--fsh:0 18px 48px -16px rgba(0,0,0,.7)}
+[data-mode=light]{--s1:color-mix(in srgb,var(--bg),#fff 72%);--s2:rgba(0,0,0,.035);--s3:rgba(0,0,0,.08);--sf:color-mix(in srgb,var(--bg),#fff 85%);--bd:rgba(0,0,0,.08);--fsh:0 18px 48px -18px rgba(40,40,60,.3)}
+body{background:var(--bg)}
+/* surfaces */
+.card,.side,.glass,.etb,.top .search,.top .btn:not(.pri){background:var(--s1);border:1px solid var(--bd);box-shadow:none}
+[data-mode=light] :is(.card,.side,.glass,.etb,.top .search,.top .btn:not(.pri)){box-shadow:0 1px 2px rgba(0,0,0,.04)}
+:is(.dlg,.pal,.drawer,.toast,.gmenu){background:var(--sf);border:1px solid var(--bd);box-shadow:var(--fsh)}
+.qcon{background:color-mix(in srgb,var(--bg),#000 15%)}
+/* things inside a surface */
+.btn,.li,.col,.kc,.stat,.cal .d,.wk div,.pr div,.seg,.pill,.note,.mod,.gbtn,.stg>div,.tl-p{background:var(--s2);box-shadow:none}
+:where(.card,.dlg,.side,.drawer,.pal) :is(.stat,.li,.col,.kc,.cal .d,.wk div,.pr div,.note,.mod,.stg>div,.bsec,.lift,.seg,.pill,.tl-p,.acwr,.fx,.sc){background:var(--s2);border-color:transparent;box-shadow:none}
+:where(.card) :is(.btn:not(.pri),.gbtn:not(.big)){background:var(--s3);box-shadow:none}
+.btn:not(.pri):hover,.gbtn:not(.big):hover{background:var(--s3)}
+.btn.pri,.gbtn.big{background:var(--acc);color:#16110a;box-shadow:none}
+.btn.pri:hover,.gbtn.big:hover{background:var(--acc2)}
+.seg button.on{background:var(--s3);box-shadow:none}
+.li,.pr div,.wk div,.cal .d,.kc,.stg>div,.pill{box-shadow:none}
+.nav.on{background:var(--s3);box-shadow:none}
+.nav:hover{background:var(--s2)}
+/* inputs */
+input,select,textarea{background:rgba(0,0,0,.22);border:1px solid var(--bd);box-shadow:none}
+[data-mode=light] input,[data-mode=light] select,[data-mode=light] textarea{background:#fff;box-shadow:none}
+.term{background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px var(--bd)}
+[data-mode=light] .term{background:rgba(20,16,10,.88)}
+/* overlay and sticky header: opaque instead of blurred */
+.ov{background:rgba(0,0,0,.5)}
+.top::before{background:linear-gradient(var(--bg) 55%,transparent);-webkit-mask:none;mask:none}
+.msg.ai .bub{background:var(--s2)}
+/* performance mode: no motion at all */
+.lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -619,7 +598,6 @@ body::after{display:none}
  const of=window.fetch;if(of)window.fetch=function(u,o){const url=String(u&&u.url||u).split('?')[0].slice(0,160),m=(o&&o.method)||'GET';return of.apply(this,arguments).then(r=>{if(!r.ok&&r.type!=='opaque')push('warn',`HTTP ${r.status} ${m} ${url}`,'net');return r},err=>{push(err&&err.name==='AbortError'?'warn':'error',`${err&&err.name==='AbortError'?'Aborted':'Network error'} ${m} ${url}${err&&err.message?': '+err.message:''}`,'net');throw err})};
  push('info','Console capture started','system')})();
 </script>
-<script src="whoop-data.js"></script>
 <script>
 {
 /* ---------- utils ---------- */
@@ -658,10 +636,10 @@ function sampleSubs(){const n=new Date(),D=o=>ymd(new Date(n.getFullYear(),n.get
 const DEF=()=>({v:1,
  settings:{name:'Mark',skin:'amber',lite:false,sound:true,hover:true,hum:false,vol:.5,alarm:true,chime:true,loc:{name:'Makhachkala',lat:42.9849,lon:47.5047,tz:3},method:'russia',asr:'shafi',pNotify:true,pLead:10,focusMin:25,breakMin:5,focusGoal:180,dsKey:'',dsModel:'deepseek-flash',cur:'RUB',speak:false,voice:'glassy',kcal:2600,pro:160,carb:300,fat:80,goalKg:80,wkTarget:4,bookGoal:24,sync:true,widgets:WIDGETS.slice(),hidden:[],sizes:{}},
  goals:[],notes:[],pipeline:[],posts:[],tasks:[],
- tx:[],subs:[],budgets:{},chat:[],brief:null,workouts:[],meals:[],weights:[],whoopSample:false,kb:[],books:[],news:{},newsPins:[],newsErr:'',
+ tx:[],subs:[],budgets:{},chat:[],brief:null,workouts:[],meals:[],weights:[],whoopSample:false,kb:[],books:[],
  events:[],
  focus:{mode:'focus',running:false,endAt:0,left:25*60e3,task:'',sessions:[]},
- solar:{speed:2,zoom:1},whoop:[],idx:{},
+ whoop:[],idx:{},
  notifs:[],history:[]});
 let S=store.get(KEY);
 if(!S||S.v!==1)S=DEF();
@@ -767,7 +745,7 @@ const NAV=[['Overview',[['home','Home','home'],['status','System status','status
  ['World',[['prayer','Prayer times','mosque'],['progress','Progress','pie']]],
  ['System',[['sharabazan','Sharabazan','star',2],['terminal','Terminal','term'],['history','History','hist'],['prefs','Settings','set']]]];
 const ROUTES={};NAV.forEach(([g,items])=>items.forEach(([id,t,i,ph])=>ROUTES[id]={id,t,i,ph,g}));
-const PLAN={intelligence:'Correlations across health, work, focus, money and training: sleep vs focus minutes, training load vs recovery, spending vs mood, with confidence intervals and weekly forecasts.',briefing:'A morning summary from Sharabazan: what matters today, overdue tasks, changes in finances and health.',status:'Full system status: tasks done and left, current focus, health, finance and productivity scores with trends.',tasks:'Tasks ranked as a score ladder by priority, impact and deadline, with drag to re-rank.',consistency:'A GitHub-style heatmap for training, reading, work, goals and habits, with streaks.',whoop:'WHOOP import (CSV export now, API with a small backend later), recovery, strain, sleep, HRV trends and forecasts.',workouts:'Workout log with sets, reps and weight, volume trends, PRs and projected strength.',nutrition:'Food log with calories, protein, fat and carbs, daily totals, targets, weight tracker and trend forecast.',budget:'Income and expenses ledger, categories, monthly analysis, savings rate, forecasts and recommendations.',subscriptions:'Subscriptions with billing dates, monthly and yearly totals, and reminders before charges.',knowledge:'Personal knowledge base for ideas, links and documents, with tags and full search.',reading:'Several books at once, reading progress, notes and quotes.',news:'Interactive world map with world events, geopolitics, tech and economic changes.',sharabazan:'Sharabazan, the JARVIS-style assistant on DeepSeek, with voice control and access to every Astra section.'};
+const PLAN={intelligence:'Correlations across health, work, focus, money and training: sleep vs focus minutes, training load vs recovery, spending vs mood, with confidence intervals and weekly forecasts.',briefing:'A morning summary from Sharabazan: what matters today, overdue tasks, changes in finances and health.',status:'Full system status: tasks done and left, current focus, health, finance and productivity scores with trends.',tasks:'Tasks ranked as a score ladder by priority, impact and deadline, with drag to re-rank.',consistency:'A GitHub-style heatmap for training, reading, work, goals and habits, with streaks.',whoop:'WHOOP import (CSV export now, API with a small backend later), recovery, strain, sleep, HRV trends and forecasts.',workouts:'Workout log with sets, reps and weight, volume trends, PRs and projected strength.',nutrition:'Food log with calories, protein, fat and carbs, daily totals, targets, weight tracker and trend forecast.',budget:'Income and expenses ledger, categories, monthly analysis, savings rate, forecasts and recommendations.',subscriptions:'Subscriptions with billing dates, monthly and yearly totals, and reminders before charges.',knowledge:'Personal knowledge base for ideas, links and documents, with tags and full search.',reading:'Several books at once, reading progress, notes and quotes.',sharabazan:'Sharabazan, the JARVIS-style assistant on DeepSeek, with voice control and access to every Astra section.'};
 
 /* ---------- widgets ---------- */
 const head=(t,r)=>`<header><h2>${t}</h2>${r?`<a class="open" href="#${r}" aria-label="Open ${t}">${ic('arrow')}</a>`:''}</header>`;
@@ -800,9 +778,9 @@ function idxHtml(full){const X=indexCalc(),A=Math.round(X.A),tr=idxTrend(),prev=
  <div class="ix-t"><div class="row mut" style="font-size:12px;margin-bottom:6px"><span class="sp">Last 14 days</span><span>${A}</span></div><div class="bars" style="height:80px;gap:4px">${tr.map(x=>`<div><i class="${x.t?'on':''}" style="height:${x.v==null?4:Math.max(6,x.v)}%" title="${x.v??'no data'}"></i>${x.l}</div>`).join('')}</div></div></div>
  <div class="stats" style="margin-top:18px">${[['Tasks done',`${d}<small class="mut" style="font-size:16px"> / ${X.tt.length}</small>`,'tasks','tasks'],['Focus today',`${Math.floor(X.f/60)}h ${pad(X.f%60)}m`,'focus','focus'],['Current focus',`<span style="font-size:16px;letter-spacing:0">${esc(cur)}</span>`,'focus','focus'],['Next prayer',`${hm(np.at)}<small class="mut" style="font-size:15px"> ${np.l}</small>`,'mosque','prayer'],['Goal pace',pace.v==null?'—':`${(goalAvg()/100/Math.max(.03,periods()[1].v)).toFixed(2)}<small class="mut" style="font-size:16px">×</small>`,'goals','goals'],['Recovery',X.comps[0].v==null?'—':Math.round(X.comps[0].v*100)+'%','heart','whoop']].map(([k,v,i,r])=>`<a class="stat glass" href="#${r}" style="text-decoration:none"><span class="row">${ic(i)} ${k}</span><b>${v}</b></a>`).join('')}</div>
  ${full?`<div class="card" style="margin-top:18px"><h3>How each part is measured</h3><ul class="list" style="margin-top:10px">${[['Recovery (R)','From WHOOP once connected: 0.7 × recovery + 0.3 × sleep performance. Left out until there is data, which lowers confidence.'],['Focus (F)','Minutes f against your daily goal G, pro-rated over a 7:00 to 22:00 day so the morning is not punished. Saturating curve: the first hour counts more than the fifth.'],['Execution (E)','Share of today’s tasks done, each weighted by its priority p.'],['Goal pace (P)','Average monthly goal progress divided by the share of the month gone. 1.0 means on pace; capped at 1.'],['Consistency (C)','Active days (25+ focus minutes or a completed task) over the last 7, with a decay λ = 0.8 so yesterday counts more than last week.']].map(([a,b])=>`<li class="li" style="display:grid"><b style="font-weight:500">${a}</b><span class="mut" style="font-size:14px">${b}</span></li>`).join('')}</ul></div>`:''}`}
-const SZ={status:['S','M','L','XL'],timeline:['M','L','XL'],solar:['S','M','L'],focus:['S','M','L'],progress:['S','M','L'],prayer:['S','M','L'],sky:['S','M','L'],goals:['S','M','L'],notes:['S','M','L'],pipeline:['M','L','XL'],calendar:['S','M','L'],terminal:['M','L'],device:['S','M','L'],modules:['M','L']};
+const SZ={status:['S','M','L','XL'],timeline:['M','L','XL'],focus:['S','M','L'],progress:['S','M','L'],prayer:['S','M','L'],sky:['S','M','L'],goals:['S','M','L'],notes:['S','M','L'],pipeline:['M','L','XL'],calendar:['S','M','L'],terminal:['M','L'],device:['S','M','L'],modules:['M','L']};
 const SL={S:'S',M:'M',L:'L',XL:'XL'};
-const WDESC={status:'Your score with formula and key stats',timeline:'Today on one line',solar:'Live planets with speed and zoom',focus:'Pomodoro timer',progress:'Year to Ramadan, month, week, day',prayer:'Today’s prayers and countdown',sky:'Sunrise, sunset and the moon',goals:'Monthly goals with progress',notes:'Quick notes',pipeline:'Idea to published',calendar:'Upcoming posts',terminal:'Command line',device:'Battery, network and uptime',modules:'Shortcuts to every module'};
+const WDESC={status:'Your score with formula and key stats',timeline:'Today on one line',focus:'Pomodoro timer',progress:'Year to Ramadan, month, week, day',prayer:'Today’s prayers and countdown',sky:'Sunrise, sunset and the moon',goals:'Monthly goals with progress',notes:'Quick notes',pipeline:'Idea to published',calendar:'Upcoming posts',terminal:'Command line',device:'Battery, network and uptime',modules:'Shortcuts to every module'};
 const wsize=id=>{const z=(S.settings.sizes||{})[id];return SZ[id].includes(z)?z:W[id].z};
 const W={
 status:{z:'XL',t:'Astra Index',r:'status',body:(f,z)=>wIdx(f,z)},
@@ -864,13 +842,13 @@ function wIdx(full,z){if(full)return idxCore();if(z==='XL')return idxHtml(0);con
  if(z==='S')return`<div class="cen-v" style="align-items:center">${ringSvg(X.A/100,112,'i',A)}<small class="mut">${band}</small></div>`;
  if(z==='M')return`<div class="cen-h" style="gap:20px;justify-content:start">${ringSvg(X.A/100,112,'i',A)}<div class="sp">${comps}</div></div>`;
  return`<div class="cen-h" style="gap:18px;justify-content:start">${ringSvg(X.A/100,120,'i',A)}<div style="font-size:22px">${band}</div></div><div style="margin-top:16px">${comps}</div>`}
-const WNAME={status:'Astra Index',timeline:'Daily timeline',solar:'Solar system',focus:'Focus timer',progress:'Progress',prayer:'Prayer times',sky:'Sky button',goals:'Monthly goals',notes:'Quick notes',pipeline:'Content pipeline',calendar:'Content calendar',terminal:'Terminal',device:'Device & network',modules:'More in Astra'};
+const WNAME={status:'Astra Index',timeline:'Daily timeline',focus:'Focus timer',progress:'Progress',prayer:'Prayer times',sky:'Sky button',goals:'Monthly goals',notes:'Quick notes',pipeline:'Content pipeline',calendar:'Content calendar',terminal:'Terminal',device:'Device & network',modules:'More in Astra'};
 const card=(id,full)=>{const w=W[id],z=full?'F':wsize(id),ed=full?'':`<div class="wedit"><button class="wrm" data-act="wrm" data-k="${id}" aria-label="Remove ${WNAME[id]}">−</button><div class="wsz seg glass">${SZ[id].map(x=>`<button class="${x===z?'on':''}" data-act="wsz" data-k="${id}" data-s="${x}">${x}</button>`).join('')}</div></div>`;return`<section class="${w.plain?'':'card '}${full?'zf':'z-'+z}" data-w="${id}"${full?' data-full="1"':''}>${full||w.plain?'':head(w.t,w.r)}<div class="wb">${w.body(full,z)}</div>${ed}</section>`};
 /* grow a widget by whole rows when its content would be cut */
 function fitCards(){const g=$('#view .hg');if(!g)return;const cs=getComputedStyle(g),rh=parseFloat(cs.gridAutoRows)+parseFloat(cs.rowGap||16);for(const c of $$(':scope>[data-w]',g)){c.style.gridRow='';const wb=c.querySelector('.wb');if(!wb)continue;const over=wb.scrollHeight-wb.clientHeight;if(over>2){const base=Math.round((c.getBoundingClientRect().height+parseFloat(cs.rowGap||16))/rh);c.style.gridRow=`span ${base+Math.ceil(over/rh)}`}}}
 let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitCards,150)});
 function paint(...ids){for(const id of ids)for(const el of $$(`[data-w="${id}"]`)){const full=!!el.dataset.full,w=W[id],ot=el.querySelector('.tl'),sl=ot&&ot.scrollLeft;el.querySelector('.wb').innerHTML=w.body(full,full?'F':wsize(id));mount(el);const nt2=el.querySelector('.tl');if(ot&&nt2)nt2.scrollLeft=sl}fitCards()}
-function mount(root){enhanceSelects(root);requestAnimationFrame(()=>$$('.xl .xp',root).forEach(x=>{if(x.querySelector(':scope>.heat'))x.scrollLeft=x.scrollWidth}));$$('.tl',root.matches&&root.matches('.tl')?root.parentNode:root).forEach(t=>{if(t._w)return;t._w=1;t.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();t.scrollLeft+=e.deltaX||e.deltaY}},{passive:false});const n=t.querySelector('.now');if(n&&t._first===undefined)t.scrollLeft=Math.max(0,n.offsetLeft-t.clientWidth/3)});$$('[data-solar]',root).forEach(el=>Solar(el));$$('canvas[data-moon]',root).forEach(drawMoon);$$('.term',root).forEach(t=>t.scrollTop=t.scrollHeight)}
+function mount(root){enhanceSelects(root);requestAnimationFrame(()=>$$('.xl .xp',root).forEach(x=>{if(x.querySelector(':scope>.heat'))x.scrollLeft=x.scrollWidth}));$$('.tl',root.matches&&root.matches('.tl')?root.parentNode:root).forEach(t=>{if(t._w)return;t._w=1;t.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();t.scrollLeft+=e.deltaX||e.deltaY}},{passive:false});const n=t.querySelector('.now');if(n&&t._first===undefined)t.scrollLeft=Math.max(0,n.offsetLeft-t.clientWidth/3)});$$('canvas[data-moon]',root).forEach(drawMoon);$$('.term',root).forEach(t=>t.scrollTop=t.scrollHeight)}
 
 /* timeline */
 function dayItems(date=td){const it=S.events.filter(e=>e.date===date).map(e=>({...e,s:mins(e.start),e:mins(e.end)}));
@@ -969,39 +947,6 @@ const CMDS={
  clear:()=>{TERM.length=0;return[]},
  echo:a=>[a.join(' ')]};
 
-/* ---------- solar system ---------- */
-const PL=[['Mercury',.387,87.969,252.25,'#b8b0a6',2.6,'Smallest planet. A year lasts 88 days.'],['Venus',.723,224.70,181.98,'#e8c58a',4.2,'Hottest planet; spins backwards.'],['Earth',1,365.256,100.46,'#5a8fe0',4.4,'Home. One Moon, shown in silver.'],['Mars',1.524,686.98,355.45,'#d9663a',3.4,'Has the tallest volcano, Olympus Mons.'],['Jupiter',5.203,4332.59,34.40,'#d9b48a',10,'More than twice the mass of all other planets combined.'],['Saturn',9.537,10759.22,49.94,'#e6cf94',8.5,'Its rings are mostly water ice.'],['Uranus',19.19,30688.5,313.23,'#9fe3ea',6,'Rolls on its side at 98° tilt.'],['Neptune',30.07,60182,304.88,'#4f73e8',5.8,'Winds up to 2,100 km/h.']];
-const SIM={days:Date.now()/864e5-10957.5,last:performance.now()};
-const SPEEDS=[0,1/24,1,7,30,90,365,3650];const spLabel=v=>v===0?'Paused':v<1?'1 hour/s':v===1?'1 day/s':v===7?'1 week/s':v===30?'1 month/s':v===90?'3 months/s':v===365?'1 year/s':'10 years/s';
-const solarCtl=(full)=>`<button class="x" data-act="sspd" data-d="-1" aria-label="Slower">${ic('left')}</button><span data-bind="spd" class="mono" style="min-width:84px;text-align:center">${spLabel(SPEEDS[S.solar.speed])}</span><button class="x" data-act="sspd" data-d="1" aria-label="Faster">${ic('right')}</button><span class="sp"></span><span class="mono dim" data-bind="sdate"></span><span class="sp"></span><button class="x" data-act="szoom" data-d="-1" aria-label="Zoom out">−</button><button class="x" data-act="szoom" data-d="1" aria-label="Zoom in">${ic('plus')}</button><button class="x" data-act="snow" aria-label="Today">${ic('reset')}</button>`;
-let STARS=null;
-function Solar(box){if(box._s)return;const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),full=box.dataset.solar==='full';let w=0,h=0,dpr=1,vis=true,sel=null,pan={x:0,y:0},drag=null,pts=new Map(),pd=0;box._s=1;
- const size=()=>{dpr=Math.min(2,devicePixelRatio||1);w=box.clientWidth;h=box.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!STARS||STARS.w<w||STARS.h<h){const c=document.createElement('canvas');c.width=Math.max(w,1600);c.height=Math.max(h,900);const x=c.getContext('2d');for(let i=0;i<420;i++){x.fillStyle=`rgba(255,${230+Math.random()*25},${200+Math.random()*55},${Math.random()*.7+.1})`;const s=Math.random()<.06?1.6:.8;x.fillRect(Math.random()*c.width,Math.random()*c.height,s,s)}STARS=c;STARS.w=c.width;STARS.h=c.height}};
- size();const ro=new ResizeObserver(size);ro.observe(box);
- const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(box);
- const zoomF=()=>Math.pow(1.6,S.solar.zoom-1);
- const geo=()=>{const base=Math.min(w,h)/2*.92/Math.sqrt(30.07)*zoomF();return{cx:w/2+pan.x,cy:h/2+pan.y,base}};
- const posOf=(p,g)=>{const a=(p[3]+360*SIM.days/p[2])%360,r=Math.sqrt(p[1])*g.base;return{x:g.cx+cos(a)*r,y:g.cy-sin(a)*r,r,a}};
- let last=0;
- const frame=t=>{if(!box.isConnected){ro.disconnect();io.disconnect();return}requestAnimationFrame(frame);if(!vis||document.hidden||!w||!h||!STARS)return;if(S.settings.lite&&t-last<33)return;last=t;
-  ctx.clearRect(0,0,w,h);ctx.drawImage(STARS,(pan.x*.15)%200-100,(pan.y*.15)%200-100);const g=geo(),z=zoomF();
-  const sr=Math.max(7,g.base*.32);let gr=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,sr*5);gr.addColorStop(0,'rgba(255,200,90,.55)');gr.addColorStop(.25,'rgba(255,150,40,.18)');gr.addColorStop(1,'rgba(255,120,20,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(g.cx,g.cy,sr*5,0,7);ctx.fill();gr=ctx.createRadialGradient(g.cx-sr*.3,g.cy-sr*.3,0,g.cx,g.cy,sr);gr.addColorStop(0,'#fff6d8');gr.addColorStop(.5,'#ffc24a');gr.addColorStop(1,'#f08a12');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(g.cx,g.cy,sr,0,7);ctx.fill();
-  for(const p of PL){const q=posOf(p,g),pr=p[5]*Math.max(.8,Math.min(2.2,Math.sqrt(z)))*(full?1.15:1);ctx.strokeStyle=p===sel?'rgba(245,165,36,.6)':'rgba(255,255,255,.09)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(g.cx,g.cy,q.r,0,7);ctx.stroke();
-   if(p[0]==='Saturn'){ctx.strokeStyle='rgba(230,210,160,.7)';ctx.lineWidth=pr*.35;ctx.beginPath();ctx.ellipse(q.x,q.y,pr*2,pr*.75,-.4,0,7);ctx.stroke()}
-   const lx=(g.cx-q.x)/q.r,ly=(g.cy-q.y)/q.r;gr=ctx.createRadialGradient(q.x+lx*pr*.5,q.y+ly*pr*.5,pr*.1,q.x,q.y,pr*1.05);gr.addColorStop(0,'#fff');gr.addColorStop(.25,p[4]);gr.addColorStop(1,'#050508');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(q.x,q.y,pr,0,7);ctx.fill();
-   if(p[0]==='Earth'){const ma=SIM.days/27.32*2*Math.PI,mr=pr+6*Math.sqrt(z);ctx.fillStyle='#ccc';ctx.beginPath();ctx.arc(q.x+Math.cos(ma)*mr,q.y-Math.sin(ma)*mr,1.4*Math.sqrt(z),0,7);ctx.fill()}
-   p._x=q.x;p._y=q.y;p._r=pr;
-   if(full||z>2.2||p===sel){ctx.fillStyle=p===sel?'#ffd27a':'rgba(255,255,255,.6)';ctx.font='12px Inter,sans-serif';ctx.fillText(p[0],q.x+pr+5,q.y+4)}}
-  const sd=$('[data-bind=sdate]',box);if(sd)sd.textContent=fmtD(new Date((SIM.days+10957.5)*864e5),{day:'numeric',month:'short',year:'numeric'})};
- requestAnimationFrame(frame);
- if(full){const info=box.querySelector('.info');
-  const pick=(x,y)=>{let best=null,bd=1e9;for(const p of PL){const d=Math.hypot(p._x-x,p._y-y);if(d<Math.max(14,p._r+6)&&d<bd){bd=d;best=p}}sel=best;if(!info)return;if(!best){info.hidden=true;return}const a=((best[3]+360*SIM.days/best[2])%360+360)%360;info.hidden=false;info.innerHTML=`<div class="row"><h2 class="sp">${best[0]}</h2><button class="x" data-act="sclose" aria-label="Close">${ic('x')}</button></div><p class="mut" style="margin:6px 0 10px">${best[6]}</p><div class="row"><span class="sp mut">Distance from Sun</span>${best[1]} AU</div><div class="row"><span class="sp mut">Year length</span>${best[2]>1000?(best[2]/365.25).toFixed(1)+' Earth years':Math.round(best[2])+' days'}</div><div class="row"><span class="sp mut">Orbit position</span>${a.toFixed(0)}°</div>`};
-  box.addEventListener('wheel',e=>{e.preventDefault();S.solar.zoom=clamp(S.solar.zoom+(e.deltaY<0?.25:-.25),.5,9);save()},{passive:false});
-  box.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl,.info'))return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:0};if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
-  box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){S.solar.zoom=clamp(S.solar.zoom+(d-pd)/80,.5,9)}pd=d;return}if(drag){pan.x=drag.px+e.clientX-drag.x;pan.y=drag.py+e.clientY-drag.y;drag.moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)}});
-  box.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(drag&&drag.moved<5){const r=box.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}if(!pts.size){drag=null;pd=0;save()}});
-  box.addEventListener('dblclick',()=>{pan={x:0,y:0}})}}
-
 /* ---------- views ---------- */
 let NQd=null;
 const VIEWS={
@@ -1013,7 +958,7 @@ const DETAIL={tasks:'Ranked by score = (2·impact + 1.5·priority + 2·urgency) 
 function page(t,sub,body){return`<div class="ph"><div class="sp"><h1>${t}</h1><p class="mut">${sub}</p></div></div>${body}`}
 function prefsHtml(){const s=S.settings;return`<div class="set">
  <div class="card"><h3>Profile</h3><label class="f">Your name<input value="${esc(s.name)}" data-in="set" data-k="name"></label><label class="f">Daily focus target (minutes)<input type="number" value="${s.focusGoal}" data-in="setn" data-k="focusGoal"></label><div class="row"><label class="f sp">Focus length<input type="number" value="${s.focusMin}" data-in="setn" data-k="focusMin"></label><label class="f sp">Break length<input type="number" value="${s.breakMin}" data-in="setn" data-k="breakMin"></label></div></div>
- <div class="card"><h3>Appearance</h3><div class="skins">${SKINS.map(([k,a,b,bg,w1,w2,w3])=>`<button class="${s.skin===k?'on':''}" style="background:radial-gradient(circle at 30% 25%,${w1},transparent 60%),radial-gradient(circle at 80% 80%,${w2},transparent 60%),radial-gradient(circle at 70% 20%,${w3},transparent 55%),${bg}" data-act="skin" data-k="${k}" aria-label="${k}" title="${k}"><span>${k}</span></button>`).join('')}</div><label class="sw">Performance mode (less blur)<input type="checkbox" data-in="setb" data-k="lite" ${s.lite?'checked':''}></label></div>
+ <div class="card"><h3>Appearance</h3><div class="skins">${SKINS.map(([k,a,b,bg])=>`<button class="${s.skin===k?'on':''}" style="background:radial-gradient(circle at 50% 42%,${a} 0 18%,transparent 19%),${bg}" data-act="skin" data-k="${k}" aria-label="${k}" title="${k}"><span>${k}</span></button>`).join('')}</div><label class="sw">Performance mode (no animations)<input type="checkbox" data-in="setb" data-k="lite" ${s.lite?'checked':''}></label></div>
  <div class="card"><h3>Sounds</h3><label class="sw">Interface sounds<input type="checkbox" data-in="setb" data-k="sound" ${s.sound?'checked':''}></label><label class="sw">Beeps on hover<input type="checkbox" data-in="setb" data-k="hover" ${s.hover?'checked':''}></label><label class="sw">Ambient hum<input type="checkbox" data-in="setb" data-k="hum" ${s.hum?'checked':''}></label><label class="f">Volume<input type="range" min="0" max="1" step=".05" value="${s.vol}" data-in="setr" data-k="vol"></label><div class="row" style="gap:10px;align-items:center"><label class="sw sp">Timer alarm (digital)<input type="checkbox" data-in="setb" data-k="alarm" ${s.alarm!==false?'checked':''}></label><button class="btn sm" data-act="sndprev" data-k="digital">Preview</button></div><div class="row" style="gap:10px;align-items:center"><label class="sw sp">Prayer chime<input type="checkbox" data-in="setb" data-k="chime" ${s.chime!==false?'checked':''}></label><button class="btn sm" data-act="sndprev" data-k="chime">Preview</button></div><small class="dim">Alarms play even with interface sounds off. Keep the tab open; browsers may delay timers in background tabs.</small></div>
  <div class="card"><h3>Sharabazan</h3><label class="f">DeepSeek API key<input type="password" value="${esc(s.dsKey)}" data-in="set" data-k="dsKey" placeholder="sk-…" autocomplete="off"></label><label class="f">Model<select data-in="set" data-k="dsModel">${[['deepseek-flash','DeepSeek Flash (fast)'],['deepseek-v4-pro','DeepSeek V4 Pro (smarter)']].map(([v,l])=>`<option value="${v}" ${s.dsModel===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="f">Voice<select data-in="set" data-k="voice">${['glassy','warm','bright','deep'].map(v=>`<option ${s.voice===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="sw">Speak replies aloud<input type="checkbox" data-in="setb" data-k="speak" ${s.speak?'checked':''}></label><div class="row"><button class="btn sm" data-act="dstest">Test key</button><small class="dim sp" id="dsres">Stored only in this browser. Without a key, or where DeepSeek is unreachable, Sharabazan uses the built-in AI.</small></div></div>
  <div class="card"><h3>Goals & money</h3><div class="row"><label class="f sp">Calories<input type="number" value="${s.kcal}" data-in="setn" data-k="kcal"></label><label class="f sp">Protein g<input type="number" value="${s.pro}" data-in="setn" data-k="pro"></label></div><div class="row"><label class="f sp">Carbs g<input type="number" value="${s.carb}" data-in="setn" data-k="carb"></label><label class="f sp">Fat g<input type="number" value="${s.fat}" data-in="setn" data-k="fat"></label></div><div class="row"><label class="f sp">Goal weight kg<input type="number" step="0.1" value="${s.goalKg}" data-in="setn" data-k="goalKg"></label><label class="f sp">Workouts per week<input type="number" value="${s.wkTarget}" data-in="setn" data-k="wkTarget"></label></div><div class="row"><label class="f sp">Books per year<input type="number" value="${s.bookGoal}" data-in="setn" data-k="bookGoal"></label><label class="f sp">Currency<select data-in="set" data-k="cur">${['RUB','USD','EUR','AED','SAR','TRY','KZT'].map(c=>`<option ${CUR()===c?'selected':''}>${c}</option>`).join('')}</select></label></div><small class="dim">Category limits are set on the Budget page.</small></div>
@@ -1022,7 +967,7 @@ function prefsHtml(){const s=S.settings;return`<div class="set">
  <div class="card"><h3>Data & backup</h3><div class="row"><button class="btn sm" data-act="exjson">Export JSON</button><select data-in="csvk" style="width:auto">${CSVK.map(k=>`<option>${k}</option>`).join('')}</select><button class="btn sm" data-act="excsv">Export CSV</button></div><label class="btn sm" style="width:max-content">Import JSON or CSV<input type="file" accept=".json,.csv,application/json,text/csv" data-in="import" hidden></label><small class="dim">A CSV import goes into the collection picked above. A JSON import replaces everything (a backup is taken first).</small><div class="row"><button class="btn sm" data-act="backup">Back up now</button><span class="mut" style="font-size:13px">Automatic daily backups, last 7 kept</span></div><ul class="list">${(store.get('astra.backups')||[]).map((b,i)=>`<li class="li"><span class="sp">${new Date(b.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><button class="btn sm" data-act="restore" data-i="${i}">Restore</button></li>`).join('')}</ul><button class="btn sm" data-act="resetall" style="color:var(--bad)">Reset all data</button></div>
 </div>`}
 const SKINS=[['amber','#f5a524','#ffd27a','#07070a','#f5a524','#8a4f0c','#3d2a12'],['aurora','#38d3c0','#a7fff0','#040a0c','#18b9a6','#0d5450','#12303c'],['rose','#ff7a8a','#ffc1c8','#0a0608','#ff6380','#7a2238','#3a1626'],['ocean','#4da3ff','#b9dcff','#03070f','#1e6bff','#00c2ff','#3b2fb8'],['graphite','#9fb4d8','#dbe6ff','#08090c','#4b5d85','#2d3550','#8aa0c8'],['mono','#e8e8e8','#ffffff','#060606','#5a5a5a','#8a8a8a','#2e2e2e'],['light','#c47a00','#8a5200','#ebe7e0','#ffb547','#ff7aa2','#7aa2ff',1],['pearl','#0a84ff','#0050b3','#eef1f6','#8ec5ff','#ffc6e0','#9ef0cf',1]];
-function applySkin(){const s=SKINS.find(x=>x[0]===S.settings.skin)||SKINS[0],r=document.documentElement;r.dataset.skin=s[0];r.dataset.mode=s[7]?'light':'dark';const v={'--acc':s[1],'--acc2':s[2],'--bg':s[3],'--w1':s[4],'--w2':s[5],'--w3':s[6]};for(const k in v)r.style.setProperty(k,v[k]);if(typeof wallSVG==='function')r.style.setProperty('--wall',`url("data:image/svg+xml,${encodeURIComponent(wallSVG(s[3],s[2],s[4],s[5],s[6],!!s[7]))}")`);if(typeof bakeFrost==='function')bakeFrost(s)}
+function applySkin(){const s=SKINS.find(x=>x[0]===S.settings.skin)||SKINS[0],r=document.documentElement;r.dataset.skin=s[0];r.dataset.mode=s[7]?'light':'dark';const v={'--acc':s[1],'--acc2':s[2],'--bg':s[3]};for(const k in v)r.style.setProperty(k,v[k]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s[3]}
 const CSVK=['goals','notes','pipeline','posts','tasks','events','history'];
 
 /* router with scroll memory */
@@ -1053,7 +998,7 @@ addEventListener('hashchange',()=>{Snd.click();route()});
 addEventListener('scroll',()=>{if(cur)SCR[cur]=scrollY},{passive:true});
 
 /* ---------- actions ---------- */
-function setSet(k,v){S.settings[k]=v;save();if(k==='skin'||k==='accent')applySkin();if(k==='lite')document.documentElement.classList.toggle('lite',v);if(k==='lite'&&window.LG)LG.sync();if(k==='hum'||k==='sound')Snd.humSet(S.settings.sound&&S.settings.hum);if(k==='sound')sndBtn();log(`Setting ${k} changed`,'set')}
+function setSet(k,v){S.settings[k]=v;save();if(k==='skin'||k==='accent')applySkin();if(k==='lite')document.documentElement.classList.toggle('lite',v);if(k==='hum'||k==='sound')Snd.humSet(S.settings.sound&&S.settings.hum);if(k==='sound')sndBtn();log(`Setting ${k} changed`,'set')}
 function sndBtn(){$('#sndb').innerHTML=ic(S.settings.sound?'snd':'mute')}
 function startFocus(){const f=S.focus;if(f.left<=0)f.left=fTotal();f.endAt=Date.now()+f.left;f.running=true;save();paint('focus','status');log('Focus started'+(f.task?': '+f.task:''),'focus')}
 function pauseFocus(){const f=S.focus;if(!f.running)return;f.left=fLeft();f.running=false;save();paint('focus','status')}
@@ -1067,7 +1012,7 @@ function customize(){editMode(true)}
 
 /* export / import */
 async function saveFile(name,text,type){if(DL){try{await DL.save({filename:name,data:text});toast('Saved '+name);return}catch(e){}}if(!inHost){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
- const o=modal('Copy your export',`<p class="mut" style="margin:0">Downloads are blocked in this preview. Copy the text and save it as <b>${esc(name)}</b>.</p><textarea style="min-height:220px;font:12px 'JetBrains Mono',monospace" readonly>${esc(text)}</textarea><button type="button" class="btn sm" data-copy>Copy</button>`,()=>{});$('[data-copy]',o).addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){$('textarea',o).select();toast('Select all and copy')}})}
+ const o=modal('Copy your export',`<p class="mut" style="margin:0">Downloads are blocked in this preview. Copy the text and save it as <b>${esc(name)}</b>.</p><textarea style="min-height:220px;font:12px ui-monospace,Consolas,monospace" readonly>${esc(text)}</textarea><button type="button" class="btn sm" data-copy>Copy</button>`,()=>{});$('[data-copy]',o).addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){$('textarea',o).select();toast('Select all and copy')}})}
 const exportJSON=()=>{saveFile(`astra-backup-${td}.json`,JSON.stringify(S,null,1),'application/json');log('Exported JSON backup','data')};
 const toCSV=a=>{if(!a.length)return'';const k=[...new Set(a.flatMap(Object.keys))],q=v=>{v=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};return[k.join(','),...a.map(r=>k.map(x=>q(r[x])).join(','))].join('\n')};
 const fromCSV=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift()||[];return rows.filter(x=>x.some(Boolean)).map(x=>Object.fromEntries(h.map((k,i)=>{let v=x[i]??'';if(v!==''&&!isNaN(v)&&k!=='date'&&k!=='title'&&k!=='text')v=+v;else if(v==='true'||v==='false')v=v==='true';return[k,v]})))};
@@ -1096,8 +1041,6 @@ const ACT={
  cm:a=>{CM.setMonth(CM.getMonth()+ +a.dataset.d);paint('calendar')},
  addevent:()=>eventModal(),editevent:a=>eventModal(S.events.find(x=>x.id===a.dataset.id)),evdel:a=>{S.events=S.events.filter(x=>x.id!==a.dataset.id);save();paint('timeline')},
  termfocus:(a,e)=>{if(!getSelection().toString())a.querySelector('input').focus()},
- sspd:a=>{S.solar.speed=clamp(S.solar.speed+ +a.dataset.d,0,SPEEDS.length-1);save();$$('[data-bind=spd]').forEach(e=>e.textContent=spLabel(SPEEDS[S.solar.speed]))},
- szoom:a=>{S.solar.zoom=clamp(S.solar.zoom+ +a.dataset.d*.5,.5,9);save()},snow:()=>{SIM.days=Date.now()/864e5-10957.5;S.solar.zoom=1;save()},sclose:a=>a.closest('.info').hidden=true,
  skin:a=>{setSet('skin',a.dataset.k);route()},
  wmove:a=>{const w=S.settings.widgets,i=w.indexOf(a.dataset.k),j=i+ +a.dataset.d;if(j<0||j>=w.length)return;[w[i],w[j]]=[w[j],w[i]];save();const o=a.closest('.ov');if(o&&o._redraw)o._redraw();if(cur==='home'||cur==='prefs')route()},
  exjson:exportJSON,excsv:()=>{saveFile(`astra-${CSVSEL}-${td}.csv`,toCSV(S[CSVSEL]),'text/csv');log('Exported CSV: '+CSVSEL,'data')},
@@ -1159,11 +1102,11 @@ addEventListener('resize',closeSel);document.addEventListener('scroll',e=>{if(OP
 
 /* ---------- undo / redo (session only) ---------- */
 var UNDO=[],REDO=[],LAST=null,uT=0,RESTORING=false;
-var SKIP=new Set(['history','idx','notifs','solar','running','endAt','left','chat','brief']);
+var SKIP=new Set(['history','idx','notifs','running','endAt','left','chat','brief']);
 var snap=()=>JSON.stringify(S,(k,v)=>SKIP.has(k)?undefined:v);
 function commit(){clearTimeout(uT);if(RESTORING)return;const now=snap();if(LAST!=null&&now!==LAST){UNDO.push({s:LAST,label:ULABEL||'Change'});if(UNDO.length>100)UNDO.shift();REDO.length=0}LAST=now;ULABEL='';undoBtns()}
 function queueCommit(){clearTimeout(uT);uT=setTimeout(commit,700)}
-function restore(str){const o=JSON.parse(str);o.history=S.history;o.idx=S.idx;o.notifs=S.notifs;o.solar=S.solar;Object.assign(o.focus,{running:S.focus.running,endAt:S.focus.endAt,left:S.focus.left});RESTORING=true;S=o;store.set(KEY,S);LAST=str;applySkin();document.documentElement.classList.toggle('lite',!!S.settings.lite);sndBtn();const ed=document.body.classList.contains('editing');route();if(ed)editMode(true,1);RESTORING=false;undoBtns()}
+function restore(str){const o=JSON.parse(str);o.history=S.history;o.idx=S.idx;o.notifs=S.notifs;Object.assign(o.focus,{running:S.focus.running,endAt:S.focus.endAt,left:S.focus.left});RESTORING=true;S=o;store.set(KEY,S);LAST=str;applySkin();document.documentElement.classList.toggle('lite',!!S.settings.lite);sndBtn();const ed=document.body.classList.contains('editing');route();if(ed)editMode(true,1);RESTORING=false;undoBtns()}
 function undo(){commit();const u=UNDO.pop();if(!u){toast('Nothing to undo');return}REDO.push({s:LAST,label:u.label});restore(u.s);toast('Undone: '+u.label);S.history.unshift({t:Date.now(),text:'Undid: '+u.label,kind:'undo'});Snd.click()}
 function redo(){commit();const r=REDO.pop();if(!r){toast('Nothing to redo');return}UNDO.push({s:LAST,label:r.label});restore(r.s);toast('Redone: '+r.label);S.history.unshift({t:Date.now(),text:'Redid: '+r.label,kind:'undo'});Snd.click()}
 function undoBtns(){const u=$('#undob'),r=$('#redob');if(!u)return;u.disabled=!UNDO.length&&snap()===LAST;r.disabled=!REDO.length;u.title=UNDO.length?'Undo: '+UNDO[UNDO.length-1].label+' (Ctrl+Z)':'Undo (Ctrl+Z)';r.title=REDO.length?'Redo: '+REDO[REDO.length-1].label+' (Ctrl+Y)':'Redo (Ctrl+Y)'}
@@ -1584,7 +1527,7 @@ function nutPreview(R){if(!R.days.length)return'<div class="empty">Paste your lo
  <ul class="list tight" style="margin-top:6px">${D.meals.map(M=>`<li class="li"><span class="mono mut" style="width:44px;font-size:12px">${M.time||'—'}</span><span class="sp ell">${esc(M.name||'meal')} <small class="mut">${M.items.length} item${M.items.length===1?'':'s'}${M.sup.length?' · '+esc(M.sup.join(', ')):''}${have.has(nKey(M))?' · replaces existing':''}</small></span><small class="mono">${f(M.tot)}</small></li>`).join('')}</ul>
  <div class="row mut" style="font-size:13px;margin-top:6px;gap:12px;flex-wrap:wrap"><span>Total <b>${f(D.tot)}</b></span>${D.result?`<span>Result ${f(D.result)} ${D.warn.some(w=>w.startsWith('Meals add up'))?'<b class="bad">≠</b>':'<b class="good">✓</b>'}</span>`:''}${D.goal?`<span>Goal ${f(D.goal)}</span>`:''}</div>
  ${D.sup.length?`<div class="mut" style="font-size:12.5px;margin-top:4px">Supplements: ${esc(D.sup.join(', '))}</div>`:''}${D.notes.length?`<div class="mut" style="font-size:12.5px">Notes: ${esc(D.notes.join(' · '))}</div>`:''}${D.warn.length?`<ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--warn,#f5b84a)">${D.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}</div>`).join('')+(R.unp.length?`<details style="margin-top:10px;font-size:13px"><summary class="mut">${R.unp.length} line${R.unp.length===1?'':'s'} not understood (skipped)</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px;margin:6px 0 0">${esc(R.unp.join('\n'))}</pre></details>`:'')}
-function nutImportModal(){const o=modal('Import nutrition log',`<p class="mut" style="margin:0">Paste your chat log (day headers, meals with К-Б-Ж-У, items, weight, goal and result), or pick a .txt or a Telegram export (result.json). Re-importing the same meal replaces it.</p><textarea name="log" rows="9" placeholder="11.12.2026 день 36&#10;Вес 75.1 кг&#10;08.40 коктейл&#10;К583-б22-ж19-у80&#10;- Молоко 2.5% — 300 мл: К153-б9-ж7-у14" style="font:12.5px 'JetBrains Mono',monospace"></textarea><div class="row" style="gap:10px;flex-wrap:wrap"><label class="btn sm" style="cursor:pointer">Choose file<input type="file" accept=".txt,.json,text/plain,application/json" hidden data-file></label><label class="row" style="gap:6px;font-size:13px" data-authw hidden>Author <select data-author></select></label><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" name="targets" data-tg disabled> <span data-tgl>Set daily targets from the latest goal</span></label></div><div data-prev style="max-height:46vh;overflow:auto"></div>`,d=>{const R=nutParse(d.log||'');if(!R.days.length){toast('Nothing to import');return false}
+function nutImportModal(){const o=modal('Import nutrition log',`<p class="mut" style="margin:0">Paste your chat log (day headers, meals with К-Б-Ж-У, items, weight, goal and result), or pick a .txt or a Telegram export (result.json). Re-importing the same meal replaces it.</p><textarea name="log" rows="9" placeholder="11.12.2026 день 36&#10;Вес 75.1 кг&#10;08.40 коктейл&#10;К583-б22-ж19-у80&#10;- Молоко 2.5% — 300 мл: К153-б9-ж7-у14" style="font:12.5px ui-monospace,Consolas,monospace"></textarea><div class="row" style="gap:10px;flex-wrap:wrap"><label class="btn sm" style="cursor:pointer">Choose file<input type="file" accept=".txt,.json,text/plain,application/json" hidden data-file></label><label class="row" style="gap:6px;font-size:13px" data-authw hidden>Author <select data-author></select></label><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" name="targets" data-tg disabled> <span data-tgl>Set daily targets from the latest goal</span></label></div><div data-prev style="max-height:46vh;overflow:auto"></div>`,d=>{const R=nutParse(d.log||'');if(!R.days.length){toast('Nothing to import');return false}
   let add=0,rep=0,wn=0;for(const D of R.days){for(const M of D.meals){const k=nKey(M),n0=S.meals.length;S.meals=S.meals.filter(x=>nKey(x)!==k);if(S.meals.length<n0)rep++;else add++;
     S.meals.push({id:uid(),date:M.date,time:M.time,name:M.name,kcal:Math.round(M.tot.kcal),p:M.tot.p,c:M.tot.c,f:M.tot.f,items:M.items,...(M.sup.length?{sup:M.sup.join(', ')}:{}),src:'import'})}
    if(D.weight){S.weights=S.weights.filter(w=>w.date!==D.date);S.weights.push({date:D.date,kg:D.weight});wn++}}
@@ -1685,7 +1628,6 @@ TOOLS.push(
 function healthBrief(){const out=[],wh=whoopStats(),t=trainStats(),m=dayMac(dAgo(1)),w=weightStats();if(wh.last)out.push(`Recovery ${wh.last.recovery}% (${recZone(wh.last.recovery)==='ok'?'green':recZone(wh.last.recovery)==='warn'?'yellow':'red'}), HRV ${wh.last.hrv} ms, sleep ${r1(wh.last.sleepH||0)} h.`);else out.push('Import WHOOP data to see recovery and sleep.');
  out.push(`Training: ${t.thisWeek.length} of ${S.settings.wkTarget} sessions this week, load ratio ${acwrTxt(t.acwr)[0]}.`);if(m.n)out.push(`Yesterday you ate ${Math.round(m.kcal)} kcal and ${Math.round(m.p)} g protein.`);if(w.trend)out.push(`Weight trend ${r1(w.trend)} kg${w.perWk!=null?`, ${w.perWk>=0?'+':''}${r1(w.perWk)} kg/week`:''}.`);return out}
 
-const LAND={w:240,h:94,r:1.5,lat0:84,b:'AAAAAAAAAAA//AA//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////78AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//3/////gAAD/AAcAAAAfgAAAAAAAAAAAAAAAEO3/9/////+AAAf4AAAAAAAH8AAAAAAAAAAAAAAHkAc/w/////+AAAHAAAAAAAAAeAAAAAAAAAAAAAAE/zv/gAf///+AAAAAAAAP4AA//8AAfgAAAAAAAAAfMAP/gAD///+AAAAAAAA8AAH//4AACAAAAAAAAAA//z+/4AB///4AAAAAAABwDh/////wHwAAAgAGAAAd/58//gB///8AAAADwABwP/////////AABAB//4/8/8/P/4B///4AAAA/8AADv//////////9+wH//////8/vH8A///AAAAD//5n//v////////////D/////////B/g//wAQAAH///////////////////P////////+P/Af8AP4AAf7/f///////////////Ag////////vB+Af4AHgAB//////////////////+AH///////+CvcAPwAAAAH/P////////////////+AH///////4APwAHwAAAAH/P//////////////z/gAA/QP////4APzAAAAAAAH/D//////////////jgAAAPAA////+AP/gAAAAAOAeP////////////8APgAAA4AAf////wP/wAAAAAOB+P////////////wAPgAABAAAP////+f/8AAAAA/B5/////////////gAfAAAAAAAT/////f/+AAAAB3n///////////////AOAAAAAAAB///////+AAAABnv///////////////AIAAAAAAAD///////2AAAAAP///////////////9AAAAAAAAAA//////+HgAAAAH////////////////AAAAAAAAAAf/////+HgAAAAD///////////////7AAAAAAAAAAf//////wAAAAAB///zfx/////////wAAAAAAAAAAf/////7AAAAAAB/7/ifz/////////jgAAAAAAAAAf/////gAAAAAA/w9/gHx/////////HAAAAAAAAAAf/////gAAAAAA/xvf//4////////4EAAAAAAAAAAf////+AAAAAAA/Bjd//5///////3wGAAAAAAAAAAP////8AAAAAAA/AON//4///////hwEAAAAAAAAAAP////8AAAAAAA+fkM//////////84cAAAAAAAAAAH////8AAAAAAAP/gCC/////////wz8AAAAAAAAAAB////wAAAAAAA//wAB/////////4HgAAAAAAAAAAA////gAAAAAAB//8eB/////////4MAAAAAAAAAAAA////AAAAAAAB//////////////4AAAAAAAAAAAAAX/5jAAAAAAAB//////3///////8AAAAAAAAAAAAAb/wBgAAAAAAH//////7///////4AAAAAAAAAAAAAN/gBoAAAAAAP////+/8P//////wAAAAAAAAAAAAAG/gAAAAAAAAP/////f+wP/////oAAAAAAAAAAAAACfgDgAAAAAAf/////P/8H/////IAAAAAAAAAAAAAAfgQ4AAAAAA//////v/8D//f/8AAAAAAAAACAAAAAfxwMgAAAAAf/////v/4A/8P+QAAAAAAAAAAAAAAAP7wJ0AAAAAf/////n/wA/4P+wAAAAAAAAAAAAAAAD/gAAAAAAAf/////z/gAfgH/AMAAAAAAAAAAAAAAAf8AAAAAAAf/////7+AAfAF/gMAAAAAAAAAAAAAAAD+AAAAAAA///////4AAfAB/gMAAAAAAAAAAAAAAAAeAAAAAAAf//////AAAPAB/gKAAAAAAAAAAAAAAAAMD4AAAAAf/////+cAAOABvgHAAAAAAAAAAAAAAAAGX/wAAAAP//////8AAHABiAHAAAAAAAAAAAAAAAAD//4AAAAH//////8AAFgBgADgAAAAAAAAAAAAAAAAP/8AAAAD//////4AABgAwADAAAAAAAAAAAAAAAAAP//gAAAB/H////4AAAAGYDgAAAAAAAAAAAAAAAAAP//wAAAAAA////wAAAADYHgAAAAAAAAAAAAAAAAAf//4AAAAAA////gAAAAB8PgAAAAAAAAAAAAAAAAA///4AAAAAA////AAAAAA4/uQAAAAAAAAAAAAAAAA///+AAAAAA///8AAAAAAcfcGAAAAAAAAAAAAAAAA////wAAAAA///8AAAAAAefcDcAAAAAAAAAAAAAAA////+AAAAAf//4AAAAAAODcr/hAAAAAAAAAAAAAA/////gAAAAP//wAAAAAAGAcAf3AAAAAAAAAAAAAA/////gAAAAP//wAAAAAAD4AAP4QAAAAAAAAAAAAAf////gAAAAP//wAAAAAAAesgPYAAAAAAAAAAAAAAf////AAAAAP//4AAAAAAAADAAMBAAAAAAAAAAAAAP////AAAAAH//4AAAAAAAAACCAAAAAAAAAAAAAAAH///+AAAAAP//4IAAAAAAAAHjAAAAAAAAAAAAAAAH///8AAAAAP//4MAAAAAAAA/jgAAAAAAAAAAAAAAD///8AAAAAP//48AAAAAAAB/zgAEAAAAAAAAAAAAA///8AAAAAP//x4AAAAAAAH//wAACAAAAAAAAAAAAf//8AAAAAP//B4AAAAAAAH//wAAAAAAAAAAAAAAAf//4AAAAAP//B4AAAAAAA///4AQAAAAAAAAAAAAAf//4AAAAAH//BwAAAAAAD///8AIAAAAAAAAAAAAAf//wAAAAAH//BwAAAAAAD///+AAAAAAAAAAAAAAAf/+AAAAAAH/+BwAAAAAAH////AAAAAAAAAAAAAAAf/8AAAAAAD/8AAAAAAAAH////AAAAAAAAAAAAAAA//8AAAAAAD/8AAAAAAAAD////gAAAAAAAAAAAAAA//4AAAAAAB/4AAAAAAAAD////gAAAAAAAAAAAAAA//4AAAAAAB/4AAAAAAAAB////AAAAAAAAAAAAAAA//wAAAAAAA/wAAAAAAAAB/z//AAAAAAAAAAAAAAA//gAAAAAAA/AAAAAAAAAB+A/+AAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAgAf+AAQAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAH8AAIAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAD4AAOAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAA4AA8AAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAYAAwAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'};
 /* ================= PHASE 2C: knowledge, reading, news map, system status, intelligence, sync ================= */
 /* ---- knowledge base ---- */
 let KBSEL=null,KBQ='',KBT='';
@@ -1719,35 +1661,6 @@ function readingHtml(full,z){const s=readStats(),G=S.settings.bookGoal||24;
  <h3 style="margin:18px 0 8px;font-size:15px;font-weight:500">Finished</h3><ul class="list tight">${s.fin.slice(0,12).map(b=>`<li class="li"><span class="sp ell">${esc(b.title)} <small class="mut">${esc(b.author||'')}</small></span><small class="dim">${b.finished?dayLbl(b.finished):''}</small>${b.rating?`<small class="acc">${'★'.repeat(b.rating)}</small>`:''}</li>`).join('')||'<li class="empty">None yet.</li>'}</ul></section></div>`}
 function bookModal(b){const v=b||{title:'',author:'',pages:300,page:0,status:'reading',rating:0};const o=modal(b?'Edit book':'Add book',`<label class="f">Title<input name="title" value="${esc(v.title)}" required></label><div class="row"><label class="f sp">Author<input name="author" value="${esc(v.author)}"></label><label class="f" style="width:110px">Pages<input name="pages" type="number" min="1" value="${v.pages}"></label></div><div class="row"><label class="f sp">Status<select name="status">${[['reading','Reading'],['want','Want to read'],['done','Finished']].map(([k,l])=>`<option value="${k}" ${v.status===k?'selected':''}>${l}</option>`).join('')}</select></label><label class="f" style="width:110px">Rating<select name="rating">${[0,1,2,3,4,5].map(r=>`<option value="${r}" ${+v.rating===r?'selected':''}>${r?'★'.repeat(r):'—'}</option>`).join('')}</select></label></div>${b?'<button type="button" class="btn sm" data-del style="color:var(--bad);width:max-content">Delete book</button>':''}`,d=>{const x={title:d.title,author:d.author,pages:+d.pages||1,status:d.status,rating:+d.rating||0};if(b){if(x.status==='done'&&b.status!=='done'){b.finished=td;b.page=x.pages;(b.log=b.log||[]).push([td,x.pages])}Object.assign(b,x)}else S.books.push({id:uid(),...x,page:x.status==='done'?x.pages:0,started:x.status==='reading'?td:null,finished:x.status==='done'?td:null,log:x.status==='reading'?[[td,0]]:[],notes:[],hue:BHUES[S.books.length%BHUES.length]});log((b?'Edited':'Added')+' book: '+x.title,'reading');save();paintMind()});const del=$('[data-del]',o);del&&del.addEventListener('click',()=>{S.books=S.books.filter(x=>x!==b);log('Deleted book: '+b.title,'reading');save();paintMind();o.remove()})}
 function setPage(b,p){p=Math.max(0,Math.min(b.pages,Math.round(p)));if(isNaN(p))return false;b.page=p;b.log=(b.log||[]).filter(([d])=>d!==td);b.log.push([td,p]);if(p>=b.pages&&b.status!=='done'){b.status='done';b.finished=td;notify('Book finished',b.title,'goal');Snd.ok()}log(`Reading: ${b.title} p. ${p}`,'reading');save();paintMind();return true}
-
-/* ---- world news map ---- */
-const LANDB=(()=>{const s=atob(LAND.b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return(x,y)=>{const i=y*LAND.w+x;return(a[i>>3]>>(7-(i&7)))&1}})();
-const GEO={'United States':[39,-98],'Canada':[56,-106],'Mexico':[23,-102],'Brazil':[-10,-52],'Argentina':[-34,-64],'Chile':[-33,-71],'Colombia':[4,-73],'Venezuela':[7,-66],'Peru':[-9,-75],'United Kingdom':[54,-2],'Ireland':[53,-8],'France':[46.5,2.5],'Germany':[51,10],'Spain':[40,-4],'Portugal':[39.5,-8],'Italy':[42.8,12.5],'Netherlands':[52.2,5.3],'Belgium':[50.6,4.6],'Switzerland':[46.8,8.2],'Austria':[47.5,14.5],'Poland':[52,19],'Czech Republic':[49.8,15.5],'Sweden':[62,15],'Norway':[61,9],'Finland':[64,26],'Denmark':[56,10],'Greece':[39,22],'Turkey':[39,35],'Ukraine':[49,32],'Russia':[60,90],'Belarus':[53.7,28],'Romania':[46,25],'Hungary':[47,19.5],'Serbia':[44,21],'Georgia':[42.2,43.5],'Armenia':[40.2,45],'Azerbaijan':[40.3,47.7],'Kazakhstan':[48,67],'Uzbekistan':[41.4,64.5],'Israel':[31.4,35],'Palestine':[31.9,35.2],'Lebanon':[33.9,35.8],'Syria':[35,38.5],'Iraq':[33,44],'Iran':[32.5,54],'Saudi Arabia':[24,45],'United Arab Emirates':[24,54],'Qatar':[25.3,51.2],'Kuwait':[29.3,47.6],'Oman':[21,57],'Yemen':[15.5,48],'Jordan':[31,36.5],'Egypt':[26.5,30],'Libya':[27,17],'Tunisia':[34,9.5],'Algeria':[28,2.6],'Morocco':[32,-6],'Sudan':[15,30],'Ethiopia':[9,39],'Kenya':[0.5,38],'Somalia':[6,46],'Nigeria':[9.5,8],'Ghana':[7.9,-1],'South Africa':[-29,25],'Congo':[-2.9,23.6],'Tanzania':[-6.3,35],'Afghanistan':[33.9,67.7],'Pakistan':[30,70],'India':[22,79],'Bangladesh':[23.7,90.3],'Sri Lanka':[7.8,80.7],'China':[35,104],'Taiwan':[23.7,121],'Hong Kong':[22.3,114.2],'Japan':[36.5,138.5],'South Korea':[36.5,127.9],'North Korea':[40.2,127.4],'Mongolia':[46.8,103],'Vietnam':[16,107.8],'Thailand':[15.8,101],'Malaysia':[3.8,102],'Singapore':[1.35,103.8],'Indonesia':[-2.5,118],'Philippines':[12.8,122],'Australia':[-25,134],'New Zealand':[-41.5,172.5]};
-const NCAT=[['world','World','(war OR election OR summit OR crisis OR president)'],['geo','Geopolitics','(sanctions OR diplomacy OR military OR NATO OR ceasefire)'],['tech','Tech','("artificial intelligence" OR semiconductor OR startup OR technology)'],['econ','Economy','(economy OR inflation OR markets OR "central bank" OR GDP)']];
-let NCATSEL='world',NSEL=null,NBUSY=false,NERRT=0;
-const newsOf=c=>((S.news||{})[c]||{items:[]});
-async function fetchNews(c=NCATSEL,force){const cur0=newsOf(c);if(!force&&((cur0.t&&Date.now()-cur0.t<30*60e3)||Date.now()-NERRT<10*60e3))return;if(NBUSY)return;NBUSY=true;paintNews();
- try{const q=NCAT.find(x=>x[0]===c)[2]+' sourcelang:english',r=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=artlist&maxrecords=120&format=json&timespan=24h&sort=hybridrel');const j=await r.json();
-  const items=(j.articles||[]).filter(a=>GEO[a.sourcecountry]&&/^https:\/\//.test(a.url)).map(a=>({title:String(a.title||'').slice(0,220),url:a.url,c:a.sourcecountry,d:a.domain,t:a.seendate}));S.news=S.news||{};S.news[c]={t:Date.now(),items:items.slice(0,90)};S.newsErr='';save()}
- catch(e){NERRT=Date.now();S.newsErr='The live news feed is blocked inside this preview. It loads from GDELT when Astra is self-hosted. You can still pin events yourself.'}finally{NBUSY=false;paintNews()}}
-function newsPts(){const it=newsOf(NCATSEL).items,by={};it.forEach(a=>(by[a.c]=by[a.c]||[]).push(a));(S.newsPins||[]).forEach(p=>(by[p.c]=by[p.c]||[]).push({title:p.title,pin:1,c:p.c,id:p.id,t:p.date}));return by}
-let MAPC=null;
-function drawMap(cv){if(!cv)return;const box=cv.parentNode,mh=+cv.dataset.maxh||1e9;let w=box.clientWidth,h=Math.round(w*LAND.h/LAND.w);if(h>mh){h=mh;w=Math.round(h*LAND.w/LAND.h)}cv.style.width=w+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);const cs=getComputedStyle(document.body),acc=cs.getPropertyValue('--acc').trim()||'#f5a524',light=document.documentElement.dataset.mode==='light';const sx=w/LAND.w,sy=h/LAND.h,r=Math.max(.8,Math.min(sx,sy)*.34);
- g.fillStyle=light?'rgba(0,0,0,.18)':'rgba(255,255,255,.16)';for(let y=0;y<LAND.h;y++)for(let x=0;x<LAND.w;x++)if(LANDB(x,y)){g.beginPath();g.arc(x*sx+sx/2,y*sy+sy/2,r,0,7);g.fill()}
- const P=newsPts(),pos=c=>{const[la,lo]=GEO[c];return[(lo+180)/LAND.r*sx,(LAND.lat0-la)/LAND.r*sy]},mx=Math.max(1,...Object.values(P).map(a=>a.length));MAPC={P,pos,w,h};
- for(const[c,a]of Object.entries(P)){const[x,y]=pos(c),k=Math.sqrt(a.length/mx),rad=4+k*14,gr=g.createRadialGradient(x,y,0,x,y,rad*2.2);gr.addColorStop(0,acc);gr.addColorStop(.35,acc+'88');gr.addColorStop(1,acc+'00');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad*2.2,0,7);g.fill();g.fillStyle=c===NSEL?'#fff':acc;g.beginPath();g.arc(x,y,c===NSEL?5:3.2,0,7);g.fill();if(a.some(i=>i.pin)){g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,7,0,7);g.stroke()}}}
-function mapHit(e,cv){if(!MAPC)return null;const R=cv.getBoundingClientRect(),x=e.clientX-R.left,y=e.clientY-R.top;let best=null,bd=22;for(const c of Object.keys(MAPC.P)){const[px,py]=MAPC.pos(c),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=c}}return best}
-const nTime=t=>{if(!t)return'';if(/^\d{8}T/.test(t)){const d=new Date(Date.UTC(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8),+t.slice(9,11),+t.slice(11,13)));return ago(+d)}return t};
-function newsList(n){const P=newsPts(),L=NSEL?(P[NSEL]||[]):Object.values(P).flat();return L.slice(0,n).map(a=>`<li class="li news"><span class="nc">${esc(a.c)}</span><div class="sp" style="min-width:0">${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener" class="ell" style="display:block">${esc(a.title)}</a>`:`<div class="ell">${esc(a.title)}</div>`}<small class="dim">${a.pin?'Your pin · '+esc(a.t||''):esc(a.d||'')+' · '+nTime(a.t)}</small></div>${a.pin?`<button class="x" data-act="npdel" data-id="${a.id}" aria-label="Remove pin">${ic('trash')}</button>`:''}</li>`).join('')||`<li class="empty">${NBUSY?'Loading…':'No stories here yet.'}</li>`}
-function newsHtml(full,z){const P=newsPts(),n=Object.values(P).flat().length,err=S.newsErr;
- if(!full&&z==='S')return`<div class="cen-v"><small class="mut">World news</small>${big(n,' stories')}<small class="mut">${Object.keys(P).length} countries</small></div>`;
- const map=`<div class="mapbox"><canvas data-map ${full?'':'data-maxh="170"'}></canvas><div class="maptip glass" hidden></div></div>`;
- if(!full&&z==='XL')return`<div class="xl" style="--xc:minmax(0,1.7fr) minmax(280px,1fr)"><div class="xp" style="justify-content:center"><div class="mapbox"><canvas data-map data-maxh="320"></canvas><div class="maptip glass" hidden></div></div></div><div class="xp"><div class="xh"><b>Latest</b><small>${n} stories · ${Object.keys(P).length} countries</small></div><ul class="list tight one">${newsList(6)}</ul>${!n?`<small class="dim">${err?'Feed loads when self-hosted.':'No stories here yet.'}</small>`:''}</div></div>`;
- if(!full)return`${z==='L'?map:''}<ul class="list tight" style="margin-top:${z==='L'?10:0}px">${newsList(z==='M'?2:3)}</ul>${!n&&err?`<small class="dim">Feed loads when self-hosted.</small>`:''}`;
- return`<div class="row" style="margin-bottom:14px"><div class="seg">${NCAT.map(([k,l])=>`<button class="${NCATSEL===k?'on':''}" data-act="ncat" data-k="${k}">${l}</button>`).join('')}</div><span class="sp"></span><button class="btn sm" data-act="nrefresh">${NBUSY?'Loading…':'Refresh'}</button><button class="btn sm pri" data-act="npin">${ic('plus')} Pin an event</button></div>
- ${err?`<div class="li" style="margin-bottom:12px"><span class="sp mut">${esc(err)}</span></div>`:''}
- <div class="grid"><section class="card s8" style="align-self:start">${map}<small class="dim">Stories are placed by the country of the outlet that published them. Tap a glow to filter.</small></section><section class="card s4"><header><h2>${NSEL?esc(NSEL):'Latest'}</h2>${NSEL?'<button class="btn sm" data-act="nall">Show all</button>':''}</header><ul class="list" style="max-height:520px;overflow:hidden auto">${newsList(60)}</ul></section></div>`}
-const paintNews=()=>{paint('news');if(cur==='news')route()};
 
 /* ---- system status ---- */
 function dayScores(d){const A=dayAct()[d]||{focus:0,tasks:0,train:0,food:0},G=S.settings.focusGoal,prod=Math.round((Math.min(1,A.focus/G)*.6+Math.min(1,A.tasks/3)*.4)*100);
@@ -1836,36 +1749,27 @@ const paintMind=()=>{paint('kb','reading','sys','consistency');if(['knowledge','
 Object.assign(W,{
  kb:{z:'M',t:'Knowledge base',r:'knowledge',body:(f,z)=>kbHtml(f,z)},
  reading:{z:'M',t:'Reading',r:'reading',body:(f,z)=>readingHtml(f,z)},
- news:{z:'L',t:'World news',r:'news',body:(f,z)=>newsHtml(f,z)},
  sys:{z:'M',t:'System status',r:'status',body:(f,z)=>sysHtml(f,z)}});
-Object.assign(SZ,{kb:['S','M','L'],reading:['S','M','L'],news:['S','M','L','XL'],sys:['S','M','L','XL']});
-Object.assign(WNAME,{kb:'Knowledge base',reading:'Reading',news:'World news map',sys:'System status'});
-Object.assign(WDESC,{kb:'Recent notes and tags',reading:'Books on the go',news:'Headlines on a map',sys:'Productivity, health, finance scores'});
+Object.assign(SZ,{kb:['S','M','L'],reading:['S','M','L'],sys:['S','M','L','XL']});
+Object.assign(WNAME,{kb:'Knowledge base',reading:'Reading',sys:'System status'});
+Object.assign(WDESC,{kb:'Recent notes and tags',reading:'Books on the go',sys:'Productivity, health, finance scores'});
 Object.assign(VIEWS,{knowledge:()=>page('Knowledge base','Ideas, links and documents. Search everything, filter by tag, and link notes with [[Title]].',kbHtml(1)),
  reading:()=>page('Reading','Several books at once. Update the page you are on and Astra works out pace, finish dates and your yearly goal.',`<div class="grid">${card('reading',1)}</div>`),
- news:()=>page('World news map','World events, geopolitics, tech and the economy, on a live map.',`<div class="grid">${card('news',1)}</div>`),
  status:()=>page('System status','Your Astra Index, every score with its 14-day trend, what is happening right now, and the health of Astra itself.',`<div class="grid">${card('status',1)}</div><div class="grid" style="margin-top:16px">${card('sys',1)}</div>`),
  budget:()=>page('Budget',DETAIL.budget||'',`<div class="grid">${card('budget',1)}</div><h2 style="margin:30px 0 14px">Subscriptions</h2><div class="grid">${card('subs',1)}</div>`),
  pipeline:()=>page('Content pipeline',DETAIL.pipeline||'',`<div class="grid">${card('pipeline',1)}</div><h2 style="margin:30px 0 14px">Calendar</h2><div class="grid">${card('calendar',1)}</div>`),
  intelligence:()=>page('Intelligence','The Astra Index, plus patterns found across your sleep, focus, training, food, money and reading.',intelHtml())});
 for(const id of['reading','status'])if(ROUTES[id])ROUTES[id].ph=0;
-for(const k of['device','modules','news','briefing','kb'])delete W[k];
+for(const k of['device','modules','briefing','kb'])delete W[k];
 CSVK.push('kb','books');
 Object.assign(ACT,{
  kbopen:a=>{KBSEL=a.dataset.id;route()},kbgo:a=>{KBSEL=a.dataset.id;location.hash='knowledge'},kbnew:a=>kbNew(a.dataset.t||''),kbtag:a=>{KBT=a.dataset.t;route()},
  kbpin:()=>{const n=S.kb.find(x=>x.id===KBSEL);if(n){n.pin=!n.pin;save();route()}},kbdel:()=>{const n=S.kb.find(x=>x.id===KBSEL);if(!n)return;S.kb=S.kb.filter(x=>x!==n);KBSEL=null;log('Deleted note: '+n.title,'kb');save();route()},
  badd:()=>bookModal(),bedit:a=>bookModal(S.books.find(b=>b.id===a.dataset.id)),bstart:a=>{const b=S.books.find(x=>x.id===a.dataset.id);b.status='reading';b.started=td;b.log=[[td,b.page||0]];log('Started reading: '+b.title,'reading');save();paintMind()},
  bnote:a=>{const b=S.books.find(x=>x.id===a.dataset.id);modal('Note or quote',`<label class="f">Text<textarea name="text" rows="4" required></textarea></label><label class="f">Page<input name="page" inputmode="numeric" value="${b.page||''}"></label>`,d=>{(b.notes=b.notes||[]).push({id:uid(),t:Date.now(),text:d.text,page:+d.page||null});log('Saved a quote from '+b.title,'reading');save();paintMind()})},
- ncat:a=>{NCATSEL=a.dataset.k;NSEL=null;route();fetchNews()},nrefresh:()=>fetchNews(NCATSEL,1),nall:()=>{NSEL=null;route()},
- npin:()=>modal('Pin an event',`<label class="f">What happened<input name="title" required></label><label class="f">Country<select name="c">${Object.keys(GEO).sort().map(c=>`<option>${c}</option>`).join('')}</select></label>`,d=>{(S.newsPins=S.newsPins||[]).push({id:uid(),title:d.title,c:d.c,date:td});log('Pinned on news map: '+d.title,'news');save();paintNews()}),
- npdel:a=>{S.newsPins=(S.newsPins||[]).filter(p=>p.id!==a.dataset.id);save();paintNews()},
  insel:a=>{INSEL=a.dataset.k;route()},syncnow:()=>{if(!SYNC.col){S.settings.sync=true;save();syncInit()}else{SYNC.hash={};syncQueue(0)}}});
 Object.assign(FORMS,{bpage:(d,f)=>{const b=S.books.find(x=>x.id===(f&&f.dataset.id));if(b&&!setPage(b,+d.page))toast('Enter a page number')}});
 document.addEventListener('input',e=>{const el=e.target,k=el.dataset&&el.dataset.in;if(k==='kbq'){KBQ=el.value;const l=$('#kblist');if(l)l.innerHTML=kbList()}else if(k==='kbf'){const n=S.kb.find(x=>x.id===KBSEL);if(!n)return;const f=el.dataset.k;n[f]=f==='tags'?el.value.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean):el.value;n.t=Date.now();save();if(f==='body'){const p=$('#kbprev');if(p)p.innerHTML=kbMd(n.body)}const l=$('#kblist');if(l)l.innerHTML=kbList()}});
-document.addEventListener('pointermove',e=>{const cv=e.target.closest&&e.target.closest('[data-map]');const tip=cv&&cv.parentNode.querySelector('.maptip');if(!cv){$$('.maptip').forEach(t=>t.hidden=true);return}const c=mapHit(e,cv);if(!c){tip.hidden=true;cv.style.cursor='';return}cv.style.cursor='pointer';const a=MAPC.P[c];tip.hidden=false;tip.innerHTML=`<b>${esc(c)}</b> · ${a.length} stor${a.length>1?'ies':'y'}<br><small>${esc(a[0].title).slice(0,110)}</small>`;const R=cv.getBoundingClientRect(),x=e.clientX-R.left,y=e.clientY-R.top;tip.style.left=Math.min(x+14,R.width-260)+'px';tip.style.top=(y+14)+'px'});
-document.addEventListener('click',e=>{const cv=e.target.closest&&e.target.closest('[data-map]');if(!cv)return;const c=mapHit(e,cv);if(cur!=='news'){location.hash='news';NSEL=c;return}NSEL=c===NSEL?null:c;route()});
-new MutationObserver(()=>$$('[data-map]').forEach(cv=>{if(!cv.dataset.drawn){cv.dataset.drawn=1;drawMap(cv);fetchNews()}})).observe(document.body,{childList:true,subtree:true});
-addEventListener('resize',()=>{clearTimeout(drawMap.t);drawMap.t=setTimeout(()=>$$('[data-map]').forEach(drawMap),150)});
 Object.assign(CMDS,{kb:a=>{const q=a.join(' ').toLowerCase();if(!q)return[`${S.kb.length} notes. Usage: kb <search>`];return S.kb.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q)).slice(0,8).map(n=>'  '+n.title)||['No matches']},
  read:a=>{const b=S.books.filter(x=>x.status==='reading');if(!a.length)return b.map(x=>`  ${x.title}: p. ${x.page}/${x.pages}`);const p=+a[a.length-1],q=a.slice(0,-1).join(' ').toLowerCase(),bk=q?b.find(x=>x.title.toLowerCase().includes(q)):b[0];if(!bk||isNaN(p))return['! Usage: read [book] <page>'];setPage(bk,p);return[`+ ${bk.title} at page ${p}`]},
  sync:()=>[`Sync: ${syncLabel()}`],
@@ -1873,7 +1777,7 @@ Object.assign(CMDS,{kb:a=>{const q=a.join(' ').toLowerCase();if(!q)return[`${S.k
 TOOLS.push(['add_knowledge','Save a note to the knowledge base',{title:{type:'string'},body:{type:'string'},tags:{type:'array',items:{type:'string'}}},['title'],a=>{S.kb.unshift({id:uid(),title:a.title,body:a.body||'',tags:a.tags||[],url:'',t:Date.now()});log('Saved to knowledge base: '+a.title,'kb');save();paintMind();return'saved'}],
  ['update_reading','Set the current page of a book being read',{book:{type:'string'},page:{type:'number'}},['page'],a=>{const b=findBy(S.books.filter(x=>x.status==='reading'),a.book)||S.books.find(x=>x.status==='reading');return b&&setPage(b,a.page)?`${b.title} at p. ${a.page}`:'no such book'}],
  ['add_book','Add a book to the reading list',{title:{type:'string'},author:{type:'string'},pages:{type:'number'},status:{type:'string',enum:['reading','want','done']}},['title'],a=>{S.books.push({id:uid(),title:a.title,author:a.author||'',pages:a.pages||300,page:0,status:a.status||'want',started:a.status==='reading'?td:null,log:a.status==='reading'?[[td,0]]:[],notes:[],hue:BHUES[S.books.length%BHUES.length]});log('Added book: '+a.title,'reading');save();paintMind();return'added'}]);
-{const base=ctxData;ctxData=()=>{const o=base(),s=readStats(),{sc}=sysSeries();return{...o,reading:s.reading.map(b=>({title:b.title,author:b.author,page:b.page,pages:b.pages})),readingStats:{pagesPerDay:Math.round(s.ppd),booksThisYear:s.done.length,goal:S.settings.bookGoal},knowledgeTitles:S.kb.slice(0,40).map(n=>n.title),newsHeadlines:Object.values(newsPts()).flat().slice(0,12).map(a=>a.c+': '+a.title),scores:sc[sc.length-1],insights:corr().filter(c=>c.r!=null&&c.p<.05).slice(0,6).map(c=>finding(c)+` r=${c.r.toFixed(2)} n=${c.n}`)}}}
+{const base=ctxData;ctxData=()=>{const o=base(),s=readStats(),{sc}=sysSeries();return{...o,reading:s.reading.map(b=>({title:b.title,author:b.author,page:b.page,pages:b.pages})),readingStats:{pagesPerDay:Math.round(s.ppd),booksThisYear:s.done.length,goal:S.settings.bookGoal},knowledgeTitles:S.kb.slice(0,40).map(n=>n.title),scores:sc[sc.length-1],insights:corr().filter(c=>c.r!=null&&c.p<.05).slice(0,6).map(c=>finding(c)+` r=${c.r.toFixed(2)} n=${c.n}`)}}}
 setTimeout(syncInit,400);
 
 /* ================= TERMINAL v2: math, Python, goto, ghost completion, drop-down console ================= */
@@ -1990,7 +1894,9 @@ function whoopIngest(texts){const c={days:0,workouts:0,journal:0,naps:0};S.whoop
  S.whoop.sort((a,b)=>b.date.localeCompare(a.date));S.whoopWk.sort((a,b)=>b.start.localeCompare(a.start));S.whoopJ.sort((a,b)=>b.d.localeCompare(a.d));return c}
 function importWhoop(files){const list=[...files],T=[];let done=0;list.forEach((file,i)=>{const rd=new FileReader();rd.onload=rd.onerror=()=>{T[i]=String(rd.result||'');if(++done<list.length)return;
  try{const c=whoopIngest(T),parts=[c.days&&`${c.days} days`,c.workouts&&`${c.workouts} workouts`,c.journal&&`${c.journal} journal answers`].filter(Boolean);log(`Imported WHOOP: ${parts.join(', ')||'nothing'}`,'health');save();paintBody();if(cur==='intelligence')route();toast(parts.length?'Imported '+parts.join(', '):'No WHOOP rows found in those files')}catch(e){console.error('WHOOP import failed',e);toast('Could not read those files')}};rd.readAsText(file)})}
-if(window.WHOOP_SEED&&S.whoopV!==WHOOP_SEED.v){try{const c=whoopIngest(Object.values(WHOOP_SEED.files));S.whoopV=WHOOP_SEED.v;log(`Loaded WHOOP export: ${c.days} days, ${c.workouts} workouts, ${c.journal} journal answers`,'health');store.set(KEY,S)}catch(e){console.error('WHOOP seed failed',e)}}
+/* bump WSEED_V together with the version inside whoop-data.js */
+const WSEED_V='2026-12-12';
+if(S.whoopV!==WSEED_V){const s=document.createElement('script');s.src='whoop-data.js';s.onload=()=>{if(!window.WHOOP_SEED||S.whoopV===WHOOP_SEED.v)return;try{const c=whoopIngest(Object.values(WHOOP_SEED.files));S.whoopV=WHOOP_SEED.v;log(`Loaded WHOOP export: ${c.days} days, ${c.workouts} workouts, ${c.journal} journal answers`,'health');store.set(KEY,S);route()}catch(e){console.error('WHOOP seed failed',e)}};document.head.append(s)}
 
 /* -- stats -- */
 const med=a=>{const s=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -2163,102 +2069,24 @@ ACT.syncnow=()=>{if(S.settings.sync===false){S.settings.sync=true;save()}csCycle
   if(c&&raw&&!buf){prep();if(dec)dec.then(()=>buf?Snd.digital():SYN());return true}return SYN()}}
 
 /* ---------- boot ---------- */
-function boot(){applySkin();document.documentElement.classList.toggle('lite',!!S.settings.lite);sndBtn();badge();cur=null;route()}
+function boot(){for(const k of['news','newsPins','newsErr','solar'])delete S[k];applySkin();document.documentElement.classList.toggle('lite',!!S.settings.lite);sndBtn();badge();cur=null;route()}
 if(S.focus.running&&fLeft()<=0)setTimeout(focusDone,500);
+/* WHOOP data window: data before this date is ignored everywhere (Mark, 2026-12-13); whoop-lab.js keeps its own WCUT for its views */
+{const WCUT='2026-10-16';{const inW=a=>(a||[]).filter(x=>(x.date||x.d||'')>=WCUT),wrap=f=>function(...a){const w=S.whoop,k=S.whoopWk,j=S.whoopJ;S.whoop=inW(w);S.whoopWk=inW(k);S.whoopJ=inW(j);try{return f.apply(this,a)}finally{S.whoop=w;S.whoopWk=k;S.whoopJ=j}};
+ whoopStats=wrap(whoopStats);sleepStats=wrap(sleepStats);jEffects=wrap(jEffects);recDrivers=wrap(recDrivers);bodyWatch=wrap(bodyWatch);corr=wrap(corr);whoopHtml=wrap(whoopHtml);intelWhoop=wrap(intelWhoop)}}
+/* the WHOOP lab (whoop-lab.js) loads only when the WHOOP page opens */
+function loadWL(){if(loadWL.p)return;loadWL.p=1;const s=document.createElement('script');s.src='whoop-lab.js';s.onerror=()=>{loadWL.p=0};document.body.append(s)}
+if(!VIEWS.whoop)VIEWS.whoop=()=>{loadWL();return page(ROUTES.whoop.t,DETAIL.whoop||'',`<div class="grid">${card('whoop',1)}</div>`)};
 rollSubs();boot();subReminders();document.fonts&&document.fonts.ready.then(fitCards);LAST=snap();undoBtns();setInterval(tick,1000);tick();ping().then(()=>paint('device'));
 ['keydown','touchstart'].forEach(ev=>document.addEventListener(ev,function un(){Snd.ac();document.removeEventListener(ev,un)}));ACT.sndprev=(el)=>{const k=(el&&el.dataset&&el.dataset.k)||'digital';Snd[k]()};
 document.addEventListener('pointerdown',function once(){Snd.ac();if(S.settings.hum&&S.settings.sound)Snd.humSet(true);document.removeEventListener('pointerdown',once)});
 addEventListener('beforeunload',()=>{store.set(KEY,S);if(cur)SCR[cur]=scrollY;store.set('astra.scroll',SCR)});
 if(!S.history.length)log('Astra initialised','system');
-if(/[?&]test\b/.test(location.search))window.T={get S(){return S},calc,isMath,tCands,qcon,TMODE,get TERM(){return TERM},runCmd,pyLoad,corr,dayScores,readStats,kbNew,setPage,fetchNews,SYNC,syncApply,syncStr,trainStats,weightStats,whoopStats,dayAct,streaks,parseEx,importWhoop,ACT,CMDS,runTool,recos,ladder,taskScore,finStats,paint,fitCards,SZ,get BM(){return BM},briefData};
+if(/[?&]test\b/.test(location.search))window.T={get S(){return S},calc,isMath,tCands,qcon,TMODE,get TERM(){return TERM},runCmd,pyLoad,corr,dayScores,readStats,kbNew,setPage,SYNC,syncApply,syncStr,trainStats,weightStats,whoopStats,dayAct,streaks,parseEx,importWhoop,ACT,CMDS,runTool,recos,ladder,taskScore,finStats,paint,fitCards,SZ,get BM(){return BM},briefData};
 /* plug-in bridge: whoop-lab.js runs its code inside this block so it can use Astra's helpers */
 window.__astraIn=src=>eval(src);
 }
 </script>
-<script src="whoop-lab.js"></script>
 <script>/* no offline cache: the hosted copy sits behind a login, so drop any service worker an older version registered */if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.delete(x))).catch(()=>{})</script>
-<script>
-/* Liquid glass v2: wallpaper + pointer light + edge refraction (Chromium only; other browsers keep the CSS blur) */
-function wallSVG(bg,a2,w1,w2,w3,light){
-  const v=light?'.0':'.5';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>`+
-  `<filter id="a" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="80"/></filter>`+
-  `<filter id="b" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>`+
-  `<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0"/></filter>`+
-  `<linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${w2}"/><stop offset=".55" stop-color="${w1}"/><stop offset="1" stop-color="${a2}"/></linearGradient>`+
-  `<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${w3}"/><stop offset=".6" stop-color="${w2}"/><stop offset="1" stop-color="${w1}"/></linearGradient>`+
-  `<radialGradient id="v" cx=".5" cy=".45" r=".75"><stop offset=".45" stop-color="${bg}" stop-opacity="0"/><stop offset="1" stop-color="${bg}" stop-opacity="${v}"/></radialGradient></defs>`+
-  `<rect width="1600" height="1000" fill="${bg}"/>`+
-  `<g filter="url(#a)"><ellipse cx="1380" cy="90" rx="560" ry="360" fill="${w1}" opacity="${light?.7:.62}"/><ellipse cx="90" cy="980" rx="600" ry="380" fill="${w2}" opacity="${light?.65:.75}"/><ellipse cx="760" cy="520" rx="420" ry="240" fill="${w3}" opacity="${light?.55:.6}"/></g>`+
-  `<g filter="url(#b)" fill="none" stroke-linecap="round"><path d="M-120 860C280 600 640 1000 1060 690S1560 250 1760 400" stroke="url(#g1)" stroke-width="130" opacity="${light?.7:.68}"/><path d="M-120 300C240 150 600 430 960 270S1480-30 1760 110" stroke="url(#g2)" stroke-width="64" opacity="${light?.5:.55}"/><path d="M420 1120C620 860 900 820 1240 880S1640 1040 1760 960" stroke="${a2}" stroke-width="26" opacity="${light?.35:.4}"/></g>`+
-  `<rect width="1600" height="1000" fill="url(#v)"/><rect width="1600" height="1000" filter="url(#n)"/></svg>`;
-}
-const LG=(()=>{
-  const R=document.documentElement,UA=navigator.userAgent;
-  const can=/Chrome\/\d/.test(UA)&&!/Firefox/.test(UA)&&!matchMedia('(prefers-reduced-transparency: reduce)').matches;
-  const SEL='.side,.top .search,.top .btn.glass,.etb';
-  const NS='http://www.w3.org/2000/svg',cache=new Map(),seen=new WeakSet();
-  let defs=null,pend=0;
-  /* pointer light for the rims */
-  let mx=0,my=0,raf=0;
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;R.style.setProperty('--mx',mx+'px');R.style.setProperty('--my',my+'px')})},{passive:true});
-  document.addEventListener('pointerleave',()=>{R.style.removeProperty('--mx');R.style.removeProperty('--my')});
-  /* displacement map: inside a bezel along the rounded edge, sample the backdrop from further in, like a convex lens */
-  function mapURL(w,h,r,b){
-    const k=Math.min(1,560/Math.max(w,h)),cw=Math.max(2,Math.round(w*k)),ch=Math.max(2,Math.round(h*k));
-    const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d'),im=x.createImageData(cw,ch),d=im.data;
-    const hx=w/2-r,hy=h/2-r;
-    for(let j=0;j<ch;j++){const py=(j+.5)/k-h/2,ay=Math.abs(py);for(let i=0;i<cw;i++){
-      const px=(i+.5)/k-w/2,ax=Math.abs(px),qx=ax-hx,qy=ay-hy,o=(j*cw+i)*4;
-      let nx=0,ny=0,dist;
-      if(qx>0&&qy>0){const l=Math.hypot(qx,qy)||1;dist=r-l;nx=qx/l*Math.sign(px);ny=qy/l*Math.sign(py)}
-      else if(qx>qy){dist=r-qx;nx=Math.sign(px)}else{dist=r-qy;ny=Math.sign(py)}
-      let m=0;if(dist<b){const t=1-Math.max(0,dist)/b;m=t*t*(1.6-.6*t)}
-      d[o]=128-nx*m*127;d[o+1]=128-ny*m*127;d[o+2]=128;d[o+3]=255}}
-    x.putImageData(im,0,0);return c.toDataURL();
-  }
-  function filterFor(w,h,r){
-    w=Math.round(w/2)*2;h=Math.round(h/2)*2;r=Math.min(Math.round(r),w/2,h/2);
-    const key=`lg${w}x${h}r${r}`;if(cache.has(key))return key;
-    const big=Math.min(w,h)>120,b=Math.max(6,Math.min(big?30:r*.95,Math.min(w,h)/2.2)),sc=Math.round(big?b*1.9:b*1.5),blur=big?3.5:2;
-    if(!defs){const s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';defs=document.createElementNS(NS,'defs');s.appendChild(defs);document.body.appendChild(s)}
-    const f=document.createElementNS(NS,'filter');f.id=key;
-    for(const [a,v] of [['x',0],['y',0],['width',w],['height',h],['filterUnits','userSpaceOnUse'],['color-interpolation-filters','sRGB']])f.setAttribute(a,v);
-    f.innerHTML=`<feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" edgeMode="duplicate" result="b"/><feImage href="${mapURL(w,h,r,b)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="d" type="saturate" values="1.9"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.05"/></feComponentTransfer>`;
-    defs.appendChild(f);cache.set(key,f);
-    if(cache.size>160){const [k0,f0]=cache.entries().next().value;f0.remove();cache.delete(k0)}
-    return key;
-  }
-  /* Chrome drops a url() backdrop filter entirely on scaled displays (tested: blur and all vanish at 2x), so refraction runs only at 1x and the CSS blur covers the rest */
-  const on=()=>can&&devicePixelRatio===1&&!R.classList.contains('lite')&&!(typeof S!=='undefined'&&S.settings&&S.settings.lite);
-  function apply(el){
-    if(!on()||!el.isConnected){el.style.removeProperty('backdrop-filter');el.style.removeProperty('-webkit-backdrop-filter');return}
-    const w=el.offsetWidth,h=el.offsetHeight;if(w<8||h<8||w>2600||h>2600)return;
-    const r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
-    const id=filterFor(w,h,Math.max(r,4));const v=`url(#${id})`;
-    if(el.style.backdropFilter!==v){el.style.backdropFilter=v}
-  }
-  const ro=new ResizeObserver(es=>{for(const e of es)apply(e.target)});
-  function scan(){pend=0;for(const el of document.querySelectorAll(SEL)){if(el.closest('.wedit'))continue;if(!seen.has(el)){seen.add(el);ro.observe(el)}}}
-  function start(){if(!can)return;scan();const mq=()=>matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change',()=>{sync();mq()},{once:true});mq();new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true})}
-  function sync(){for(const el of document.querySelectorAll(SEL))apply(el)}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-  return {sync,can};
-})();
-
-/* Frost: the wallpaper never moves, so widgets show a pre-blurred copy of it (fixed to the viewport) instead of blurring live */
-let FB=0,FURL='',FRT=0;
-let FSK=null;
-function bakeFrost(sk0){const R=document.documentElement;if(sk0)FSK=sk0;if(!FSK)return;
- if(!matchMedia('(hover:hover) and (pointer:fine)').matches){R.classList.remove('frost');return}
- const sk=FSK,id=++FB,k=Math.min(devicePixelRatio||1,1.5),W=Math.max(2,Math.round(innerWidth*k)),H=Math.max(2,Math.round(innerHeight*k)),sc=Math.max(W/1600,H/1000),sd=(13*k/sc).toFixed(1);
- let svg=wallSVG(sk[3],sk[2],sk[4],sk[5],sk[6],!!sk[7]);
- svg=svg.replace('<svg ',`<svg width="${W}" height="${H}" `).replace('</defs>',`<filter id="fz" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${sd}" edgeMode="duplicate"/><feColorMatrix type="saturate" values="1.8"/><feComponentTransfer><feFuncR type="linear" slope="1.06"/><feFuncG type="linear" slope="1.06"/><feFuncB type="linear" slope="1.06"/></feComponentTransfer></filter></defs><g filter="url(#fz)">`).replace(/<\/svg>$/,'</g></svg>');
- const img=new Image();img.onload=()=>{if(id!==FB)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=sk[3];x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
-  c.toBlob(b=>{if(id!==FB||!b)return;const u=URL.createObjectURL(b);R.style.setProperty('--wallb',`url("${u}")`);R.classList.add('frost');if(FURL)setTimeout(((o)=>()=>URL.revokeObjectURL(o))(FURL),2000);FURL=u},'image/jpeg',.92)};
- img.onerror=()=>R.classList.remove('frost');img.src='data:image/svg+xml,'+encodeURIComponent(svg)}
-addEventListener('resize',()=>{clearTimeout(FRT);FRT=setTimeout(()=>bakeFrost(),250)});
-try{applySkin()}catch(e){}
-</script>
 </body>
 </html>

@@ -12,8 +12,7 @@ const TABS=[['main','Main'],['stats','Statistics'],['pred','Predictions'],['adv'
 
 /* ================= data window: WHOOP data before this date is ignored everywhere (Mark, 2026-12-13) ================= */
 const WCUT='2026-10-16';
-{const inW=a=>(a||[]).filter(x=>(x.date||x.d||'')>=WCUT),wrap=f=>function(...a){const w=S.whoop,k=S.whoopWk,j=S.whoopJ;S.whoop=inW(w);S.whoopWk=inW(k);S.whoopJ=inW(j);try{return f.apply(this,a)}finally{S.whoop=w;S.whoopWk=k;S.whoopJ=j}};
- whoopStats=wrap(whoopStats);sleepStats=wrap(sleepStats);jEffects=wrap(jEffects);recDrivers=wrap(recDrivers);bodyWatch=wrap(bodyWatch);corr=wrap(corr);whoopHtml=wrap(whoopHtml);intelWhoop=wrap(intelWhoop)}
+/* the data-window wrap itself lives in index.html, so it applies before the lab loads */
 
 /* ================= small math ================= */
 const isN=v=>v!=null&&typeof v==='number'&&isFinite(v);

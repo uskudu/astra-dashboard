@@ -1,6 +1,6 @@
 # Astra
 
-A personal dashboard in an Apple-style liquid-glass design: focus timer, goals, notes, content pipeline, prayer times, health, money, reading, a knowledge base, a news map and Sharabazan, the built-in AI assistant.
+A fast personal dashboard in a clean solid style: focus timer, goals, notes, content pipeline, prayer times, health, money, reading, a knowledge base and Sharabazan, the built-in AI assistant. The previous liquid-glass look is kept under the tag `liquid-glass-final-version`.
 
 The app is `index.html` plus `whoop-lab.js`, with no build step. `api/`, `lib/` and `middleware.js` are the Vercel functions (login, sync via Upstash Redis, WHOOP OAuth); secrets live in Vercel env vars, never in the repo. `start.bat` / `server.ps1` run it locally on http://localhost:5173.
 

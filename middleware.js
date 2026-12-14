@@ -83,5 +83,7 @@ export default async function middleware(req) {
     const wantsHtml = req.method === 'GET' && (url.pathname === '/' || url.pathname.endsWith('.html') || (req.headers.get('accept') || '').includes('text/html'));
     return wantsHtml ? redirect('/login') : new Response('Unauthorized', { status: 401, headers: { 'Content-Type': 'text/plain', ...PRIV } });
   }
+  // static files may sit in the browser cache but are revalidated (ETag, 304) on every use; /api stays no-store. /logout clears the cache.
+  if (!url.pathname.startsWith('/api/')) return next({ headers: { ...PRIV, 'Cache-Control': 'private, no-cache' } });
   return next({ headers: PRIV });
 }
