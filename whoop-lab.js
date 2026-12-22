@@ -8,10 +8,10 @@
 
 /* ================= state ================= */
 const WL={tab:store.get('astra.wtab')||'main',hm:'rec',lag:0,ov:'week',ovh:'',mx:null,cs:null,pl:null,mt:null};
-const TABS=[['main','Main'],['stats','Statistics'],['pred','Predictions'],['adv','Advice'],['math','Math']];
+const TABS=[['main','Main'],['stats','Statistics'],['misc','Misc']];
 
 /* ================= data window: WHOOP data before this date is ignored everywhere (Mark, 2026-12-13) ================= */
-const WCUT='2026-10-16';
+const WCUT='2026-11-16';
 /* the data-window wrap itself lives in index.html, so it applies before the lab loads */
 
 /* ================= small math ================= */
@@ -127,32 +127,85 @@ const binsOf=(P,edges)=>edges.slice(0,-1).map((e,i)=>{const v=P.filter(p=>isN(p[
 function effBar(d,scale){const w=Math.min(50,Math.abs(d)/scale*50);return`<div class="wl-eb"><i style="${d>=0?'left:50%':'right:50%'};width:${w}%;background:${d>=0?'var(--ok)':'var(--bad)'}"></i><b></b></div>`}
 
 /* ================= MAIN ================= */
+/* WHOOP app ring colours */
+const WC={green:'#16EC06',yellow:'#FFDE00',red:'#FF0026',sleep:'#7BA1BB',strain:'#0093E7'};
+const recW=v=>!isN(v)?'#555':v>=67?WC.green:v>=34?WC.yellow:WC.red;
+const wring=(f,col,big,unit,lab)=>{const z=124,r=z/2-9,c=2*Math.PI*r;f=Math.max(0,Math.min(1,+f||0));return`<div class="wl-ring"><div class="wl-rg"><svg width="${z}" height="${z}" viewBox="0 0 ${z} ${z}"><circle cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-f)).toFixed(1)}"/></svg><b><span>${big}<small>${unit}</small></span></b></div><span>${lab}</span></div>`};
 function heroHtml(X){const s=whoopStats(),L=s.last;if(!L)return'';const zc=recZone(L.recovery);
- const dl=(v,b,inv)=>{if(!isN(v)||!b||!b.m)return'';const p=(v-b.m)/b.m*100,good=inv?p<0:p>0;return`<small class="${Math.abs(p)<3||inv==='n'?'mut':good?'okc':'bad'}">${sg(p)}% vs 30-day</small>`};
- const kv=(k,v,u,d,t)=>`<div class="stat glass" ${t?`title="${esc(t)}"`:''}><span>${k}</span><b>${v??'—'}<small class="mut" style="font-size:13px"> ${u}</small></b>${d||''}</div>`;
  const last=(k)=>{for(let i=s.D.length-1;i>=0;i--)if(isN(s.D[i][k]))return s.D[i][k];return null};
+ const base=k=>{const v=s.D.slice(-31,-1).map(x=>x[k]).filter(isN);return v.length>=5?v.reduce((a,b)=>a+b,0)/v.length:null};
+ /* delta vs 30-day mean: mode 'p' percent, 'a' absolute; dir 1 higher is better, -1 lower is better, 0 neutral */
+ const dl=(v,b,mode,dir,dp=1,u='')=>{if(!isN(v)||!isN(b)||(mode==='p'&&!b))return'';const d=mode==='p'?(v-b)/b*100:v-b,small=mode==='p'?Math.abs(d)<3:Math.abs(d)<Math.pow(10,-dp)/2;
+  if(small)return'<small class="mut">≈ 30d avg</small>';
+  return`<small class="${!dir?'mut':(d>0)===(dir>0)?'okc':'bad'}">${mode==='p'?sg(d)+'%':(d>=0?'+':'−')+Math.abs(d).toFixed(dp)+u} vs 30d</small>`};
+ const kt=(k,v,u,d,t,act)=>`<${act?'button type="button" data-act="'+act+'"':'div'} class="wl-kt${act?' wl-ktb':''}" ${t?`title="${esc(t)}"`:''}><span>${k}</span><b>${v??'—'}${u&&v!=null?`<small> ${u}</small>`:''}</b>${d||'<small class="mut">&nbsp;</small>'}</${act?'button':'div'}>`;
+ const V2=vo2S(),vl=V2[V2.length-1],vp=V2[V2.length-2];
+ const vo2d=!vl?'<small class="mut">Tap to log</small>':vp?`<small class="${Math.abs(vl.v-vp.v)<.05?'mut':vl.v>vp.v?'okc':'bad'}">${vl.v>=vp.v?'+':'−'}${Math.abs(vl.v-vp.v).toFixed(1)} vs last</small>`:`<small class="mut">${esc(dayLbl(vl.date))}</small>`;
+ const sh=last('strain'),kc=last('kcal');
+ const tiles=[
+  kt('HRV',L.hrv,'ms',dl(L.hrv,base('hrv'),'p',1),'Heart rate variability during sleep. Higher is usually better.'),
+  kt('Resting HR',L.rhr,'bpm',dl(L.rhr,base('rhr'),'p',-1),'Lowest steady heart rate during sleep. Lower is usually better.'),
+  kt('VO2max',vl?r1(+vl.v):null,'ml/kg/min',vo2d,'Entered by hand from the WHOOP app or Apple Watch. Tap to log, edit or see the trend.','wlvo2o'),
+  kt('Sleep',isN(L.sleepH)?r1(L.sleepH):null,'h',dl(L.sleepH,base('sleepH'),'p',1)),
+  kt('Sleep performance',L.sleep,'%',dl(L.sleep,base('sleep'),'a',1,0,' pts'),'Hours slept as a share of what WHOOP says you needed.'),
+  kt('Sleep debt',isN(L.debt)?hmm(L.debt):null,'',isN(L.debt)&&isN(base('debt'))?`<small class="${Math.abs(L.debt-base('debt'))<1?'mut':L.debt<base('debt')?'okc':'bad'}">${L.debt>=base('debt')?'+':'−'}${(m=>m<60?m+'m':hmm(m))(Math.round(Math.abs(L.debt-base('debt'))))} vs 30d</small>`:''),
+  kt('Strain',isN(sh)?r1(sh):null,'',dl(sh,base('strain'),'a',0,1),'Day strain, 0 to 21. Logarithmic: 18 is far harder than 9.'),
+  kt('Respiratory rate',isN(L.resp)?r1(L.resp):null,'rpm',dl(L.resp,base('resp'),'a',0,1),'Breaths per minute during sleep. A jump of 1+ often comes before illness.'),
+  kt('Blood oxygen',isN(L.spo2)?r1(L.spo2):null,'%',dl(L.spo2,base('spo2'),'a',0,1,' pts')),
+  kt('Skin temp',isN(L.skin)?r1(L.skin):null,'°C',dl(L.skin,base('skin'),'a',0,1,'°')),
+  kt('Calories burned',isN(kc)?Math.round(kc):null,'kcal',dl(kc,base('kcal'),'p',0))].join('');
  const verdict=zc==='ok'?'Green recovery: a good day to push':zc==='warn'?'Yellow recovery: train, but keep it moderate':'Red recovery: rest and sleep come first';
  return`${S.whoopSample?`<div class="li" style="margin-bottom:14px"><span class="sp">You are looking at sample data. Import your WHOOP export to replace it.</span><button class="btn sm" data-act="whoopclear">Clear sample</button></div>`:''}
- <section class="card wlc s12 wl-hero"><div class="row" style="gap:22px;flex-wrap:nowrap"><div class="recov ${zc}">${ringSvg((L.recovery||0)/100,132,'',`${L.recovery??'—'}<small style="font-size:12px">%</small>`)}</div><div class="sp"><div style="font-size:21px;letter-spacing:-.01em">${verdict}</div><small class="mut">Recovery measured on ${dayLbl(L.date)}. History: ${s.D.length} days, ${X.jDays} journal days, ${Object.keys(X.ML).length} days of meals.</small></div><label class="btn sm">${ic('plus')} Import CSV<input type="file" accept=".csv,text/csv" multiple data-in="whoopcsv" hidden></label></div>${wConnHtml()}
- <div class="kpis">${kv('HRV',L.hrv,'ms',dl(L.hrv,s.hrv),'Heart rate variability during sleep. Higher is usually better.')}${kv('Resting HR',L.rhr,'bpm',dl(L.rhr,s.rhr,1),'Lowest steady heart rate during sleep. Lower is usually better.')}${kv('Sleep',isN(L.sleepH)?r1(L.sleepH):null,'h',dl(L.sleepH,s.sleep))}${kv('Sleep performance',L.sleep,'%','','Hours slept as a share of what WHOOP says you needed.')}${kv('Sleep debt',isN(L.debt)?hmm(L.debt):null,'')}
- ${kv('Strain',isN(last('strain'))?r1(last('strain')):null,'','','Day strain, 0 to 21. Logarithmic: 18 is far harder than 9.')}${kv('Calories burned',last('kcal'),'kcal')}${kv('Respiratory rate',L.resp,'rpm')}${kv('Skin temp',isN(L.skin)?r1(L.skin):null,'°C')}${kv('Blood oxygen',isN(L.spo2)?r1(L.spo2):null,'%')}</div></section>`}
-function calendarHtml(X){const R=X.R;if(!R.length)return'';const end=parseYmd(td),start=new Date(end);start.setDate(start.getDate()-7*26+1);if(start<parseYmd(WCUT))start.setTime(parseYmd(WCUT).getTime());start.setDate(start.getDate()-((start.getDay()+6)%7));
+ <section class="card wlc s12 wl-hero"><div class="row wl-rings">${wring((L.recovery||0)/100,recW(L.recovery),L.recovery??'—','%','Recovery')}${wring((L.sleep||0)/100,WC.sleep,L.sleep??'—','%','Sleep')}${wring((last('strain')||0)/21,WC.strain,isN(last('strain'))?r1(last('strain')):'—','','Strain')}<label class="btn sm wl-imp">${ic('plus')} Import CSV<input type="file" accept=".csv,text/csv" multiple data-in="whoopcsv" hidden></label></div>${wConnHtml()}
+ <div class="wl-kgw"><div class="wl-kg">${tiles}</div></div></section>`}
+function calendarHtml(X){const R=X.R;if(!R.length)return'';const end=parseYmd(td),start=new Date(end);start.setDate(start.getDate()-7*26+1);if(start<parseYmd(WCUT))start.setTime(parseYmd(WCUT).getTime());start.setDate(start.getDate()-WKO(start));
  const cols=[];let cur=new Date(start),col=[];while(cur<=end){const d=ymd(cur),i=X.byR[d],r=i!=null?R[i]:null;col.push({d,v:r?r.rec:null});if(col.length===7){cols.push(col);col=[]}cur.setDate(cur.getDate()+1)}if(col.length)cols.push(col);
  const cs=13,gp=3,W=cols.length*(cs+gp)+24,Hh=7*(cs+gp)+18;let g='',lastM=-1;
  cols.forEach((c,ci)=>{const m=parseYmd(c[0].d).getMonth();if(m!==lastM){g+=`<text x="${24+ci*(cs+gp)}" y="10">${parseYmd(c[0].d).toLocaleDateString('en-GB',{month:'short'})}</text>`;lastM=m}
-  c.forEach((x,ri)=>{const v=x.v;g+=`<rect x="${24+ci*(cs+gp)}" y="${16+ri*(cs+gp)}" width="${cs}" height="${cs}" rx="3" fill="${recCol(v)}" fill-opacity="${isN(v)?.35+.65*(v>=67?(v-67)/33:v>=34?(v-34)/33:(33-v)/33):1}" ${isN(v)?`data-act="wlcase" data-d="${x.d}" style="cursor:pointer"`:''}><title>${dayLbl(x.d)}${isN(v)?` · recovery ${v}%`:' · no score'}</title></rect>`})});
- ['Mon','Wed','Fri'].forEach((t,i)=>g+=`<text x="0" y="${16+(i*2)*(cs+gp)+10}">${t}</text>`);
+  c.forEach((x,ri)=>{const v=x.v;g+=`<rect x="${24+ci*(cs+gp)}" y="${16+ri*(cs+gp)}" width="${cs}" height="${cs}" rx="3" fill="${recCol(v)}" fill-opacity="${isN(v)?.35+.65*(v>=67?(v-67)/33:v>=34?(v-34)/33:(33-v)/33):1}" ><title>${dayLbl(x.d)}${isN(v)?` · recovery ${v}%`:' · no score'}</title></rect>`})});
+ ['Sat','Mon','Wed'].forEach((t,i)=>g+=`<text x="0" y="${16+(i*2)*(cs+gp)+10}">${t}</text>`);
  const z=R.filter(r=>isN(r.rec)),gr=z.filter(r=>r.rec>=67).length,ye=z.filter(r=>r.rec>=34&&r.rec<67).length,re=z.length-gr-ye;
- return card('s7','Recovery calendar','Each square is one morning. Green 67–100, yellow 34–66, red 0–33; deeper colour means further into the zone. Click a day to open its case file in Advice.',
+ return card('s7','Recovery calendar','Each square is one morning. Green 67–100, yellow 34–66, red 0–33; deeper colour means further into the zone.',
   `<div style="overflow-x:auto"><svg class="wl-cal" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}">${g}</svg></div><div class="wl-lg"><span><i style="background:#4ade80"></i>Green ${gr} (${Math.round(gr/z.length*100)}%)</span><span><i style="background:#facc15"></i>Yellow ${ye}</span><span><i style="background:#f87171"></i>Red ${re}</span></div>`)}
+const MC=[['rec','Recovery','%',WC.green,'recovery',[0,100]],['sleepH','Sleep','h','#7BA1BB','sleepH'],['strain','Strain','','#0093E7','strain',[0,21]],['hrv','HRV','ms','#c792ff','hrv'],['rhr','Resting HR','bpm','#ff8fa3','rhr']];
+WL.mch=new Set(store.get('astra.wmch',[])||[]);
+function mcCard(s){const D=s.D.slice(-60);if(D.length<3)return'';const w=900,h=260,L=14,Rr=14,T=14,B=26,x0=dIdx(D[0].date),x1=Math.max(dIdx(D[D.length-1].date),x0+1),X=x=>L+(x-x0)/(x1-x0)*(w-L-Rr);
+ const days=D.map(r=>({d:r.date,x:X(dIdx(r.date)),v:MC.map(m=>isN(r[m[4]])?r[m[4]]:null)}));let g='';
+ for(const t of[.25,.5,.75])g+=`<line x1="${L}" x2="${w-Rr}" y1="${T+t*(h-T-B)}" y2="${T+t*(h-T-B)}" class="gl"/>`;
+ const sc=MC.map((m,j)=>{const ys=days.map(d=>d.v[j]).filter(isN);if(!ys.length)return null;let y0,y1;if(m[5])[y0,y1]=m[5];else{y0=Math.min(...ys);y1=Math.max(...ys);const pd=(y1-y0)*.15||1;y0-=pd;y1+=pd}return{y0,y1}});
+ const Y=(j,v)=>T+(1-(v-sc[j].y0)/(sc[j].y1-sc[j].y0))*(h-T-B);
+ MC.forEach((m,j)=>{if(!sc[j])return;let d='',pv=null;days.forEach(p=>{const v=p.v[j];if(!isN(v)){pv=null;return}d+=(pv===null||p.x-pv>X(x0+4)-X(x0)?'M':'L')+p.x.toFixed(1)+' '+Y(j,v).toFixed(1);pv=p.x});
+  g+=`<g data-mk="${m[0]}" ${WL.mch.has(m[0])?'style="display:none"':''}><path d="${d}" fill="none" stroke="${m[3]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="wl-mdot" r="4" fill="${m[3]}" cx="-10" cy="-10"/></g>`});
+ g+=`<line class="wl-mline" x1="-10" x2="-10" y1="${T}" y2="${h-B}"/>`;
+ g+=[days[0],days[Math.floor(days.length/2)],days[days.length-1]].map((p,i)=>`<text x="${p.x}" y="${h-6}" text-anchor="${['start','middle','end'][i]}">${esc(dayLbl(p.d))}</text>`).join('');
+ WL.mcd={w,days,MC,Y:(j,v)=>sc[j]?Y(j,v):null};
+ const chips=MC.map(m=>`<button type="button" class="wl-mchip${WL.mch.has(m[0])?' off':''}" data-act="wlmcs" data-k="${m[0]}"><i style="background:${m[3]}"></i>${m[1]}</button>`).join('');
+ return card('s12','Recovery, sleep, strain, HRV and resting HR','Up to the last 60 days. Each line has its own scale, so compare shapes, not heights. Hover for the values of a day; tap a name to hide or show its line.',
+  `<div class="wl-mchips">${chips}</div><div class="wl-mc" onpointermove="WLAB.mc(event,this)" onpointerleave="WLAB.mcx(this)"><svg class="lc" viewBox="0 0 ${w} ${h}">${g}</svg><div class="wl-mtip" hidden></div></div>`)}
+const mcFmt=(m,v)=>!isN(v)?'—':(m[0]==='sleepH'||m[0]==='strain'?r1(v):Math.round(v))+(m[2]?' '+m[2]:'');
+function mcMove(e,el){const M=WL.mcd;if(!M)return;const sv=el.querySelector('svg'),b=sv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*M.w;let p=M.days[0];for(const d of M.days)if(Math.abs(d.x-x)<Math.abs(p.x-x))p=d;
+ const ln=sv.querySelector('.wl-mline');ln.setAttribute('x1',p.x);ln.setAttribute('x2',p.x);
+ M.MC.forEach((m,j)=>{const c=sv.querySelector(`g[data-mk="${m[0]}"] .wl-mdot`);if(!c)return;const v=p.v[j],y=isN(v)?M.Y(j,v):null;c.setAttribute('cx',y==null?-10:p.x);c.setAttribute('cy',y==null?-10:y)});
+ const t=el.querySelector('.wl-mtip');t.hidden=false;t.innerHTML=`<b>${esc(dayLbl(p.d))}</b>`+M.MC.map((m,j)=>WL.mch.has(m[0])?'':`<div><i style="background:${m[3]}"></i>${m[1]}<span>${mcFmt(m,p.v[j])}</span></div>`).join('');
+ const px=p.x/M.w*b.width;t.style.left=(px>b.width/2?px-t.offsetWidth-14:px+14)+'px'}
+function mcLeave(el){const t=el.querySelector('.wl-mtip');if(t)t.hidden=true;const ln=el.querySelector('.wl-mline');if(ln){ln.setAttribute('x1',-10);ln.setAttribute('x2',-10)}el.querySelectorAll('.wl-mdot').forEach(c=>{c.setAttribute('cx',-10)})}
+/* VO2max: WHOOP's API has no VO2max, so it is entered by hand (S.vo2 [{date,v}], ml/kg/min). No 16.11 cutoff: these are manual values. */
+const vo2S=()=>(S.vo2||[]).filter(x=>x&&+x.v>0).slice().sort((a,b)=>a.date.localeCompare(b.date));
+function vo2Body(){const P=vo2S(),n=P.length,last=P[n-1],first=P[0];if(!n)return'<div class="empty">No values yet.</div>';
+ const d=n>1?last.v-first.v:null;
+ return`<div class="row" style="align-items:baseline;gap:10px"><b style="font-size:34px;font-weight:300">${r1(+last.v)}</b><small class="mut">ml/kg/min · ${esc(dayLbl(last.date))}</small><span class="sp"></span>${d!=null?`<b class="${d>=0?'okc':'bad'}" style="font-weight:500">${d>=0?'+':''}${r1(d)}</b><small class="mut">since ${esc(dayLbl(first.date))}</small>`:''}</div>${lineSvg(P.map(x=>({x:dIdx(x.date),y:+x.v,l:dayLbl(x.date)})),{h:150,w:520,fmt:v=>r1(v),vals:1})}<ul class="list tight one" style="margin-top:10px">${P.slice().reverse().map(x=>`<li class="li"><span class="mut" style="width:70px">${esc(dayLbl(x.date))}</span><b class="sp mono" style="font-weight:500">${r1(+x.v)}</b><button class="btn sm ic" data-act="wlvo2e" data-d="${x.date}" aria-label="Edit">${ic('edit')}</button><button class="btn sm ic" data-act="wlvo2d" data-d="${x.date}" aria-label="Delete">${ic('trash')}</button></li>`).join('')}</ul>`}
+function vo2Dlg(force){let o=document.getElementById('wl-vo2d');if(!o&&!force)return;if(!vo2S().length&&!o){vo2Modal();return}
+ if(!o){o=document.createElement('div');o.className='ov';o.id='wl-vo2d';o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.remove()});document.body.append(o)}
+ o.innerHTML=`<div class="dlg glass" role="dialog" aria-modal="true"><div class="row"><h2 class="sp" style="margin:0">VO2max</h2><button class="btn sm pri" data-act="wlvo2">${ic('plus')} Log</button><button class="btn sm" data-close>Close</button></div><p class="mut" style="font-size:13px;margin:6px 0 12px">WHOOP's API does not share VO2max. Log it every 1–2 weeks from the WHOOP app or Apple Watch.</p>${vo2Body()}</div>`}
+function vo2Modal(x){const v=x||{date:td,v:''},P=vo2S(),pl=P.length?r1(+P[P.length-1].v):'45';
+ const o=modal(x?'Edit VO2max':'Log VO2max',`<div class="row"><label class="f sp">Date<input type="date" name="date" value="${v.date}" required></label><label class="f sp">VO2max, ml/kg/min<input name="v" inputmode="decimal" autocomplete="off" value="${x?r1(+x.v):''}" placeholder="${pl}" required></label></div><small class="mut">From the WHOOP app or Apple Watch (Health → Cardio Fitness).</small>`,d=>{
+  const n=parseFloat(String(d.v||'').replace(',','.'));if(!(n>=10&&n<=95)){toast('Enter a value between 10 and 95');return false}
+  const date=d.date||td;S.vo2=(S.vo2||[]).filter(y=>y!==x&&y.date!==date);S.vo2.push({date,v:Math.round(n*10)/10});log(`VO2max ${r1(n)} on ${dayLbl(date)}`,'health');save();paintBody();vo2Dlg()})}
 function tabMain(X){const s=whoopStats(),ss=sleepStats(),ser=(k,n=60)=>s.D.slice(-n).filter(x=>isN(x[k])).map(x=>({x:dIdx(x.date),y:x[k],l:dayLbl(x.date)}));
  return`${heroHtml(X)}<div class="grid wl-grid">
  ${calendarHtml(X)}
- ${card('s5','Recovery, last 60 days','How ready your body was each morning, 0–100%.',lineSvg(ser('recovery'),{h:170,col:'#4ade80',fmt:v=>Math.round(v)+'%'}),'',`<small class="dim">7-day ${fx(s.rec.w)} · 30-day ${fx(s.rec.m)}</small>`)}
- ${card('s6','HRV and resting heart rate','Measured during sleep. When HRV drops while resting HR rises, your body is under load.',multiSvg([{pts:ser('hrv'),col:COL.hrv,name:'HRV, ms'},{pts:ser('rhr'),col:COL.rhr,ax:'r',name:'Resting HR, bpm'}],{h:180}),'',`<small class="dim">7-day ${fx(s.hrv.w)} ms · ${fx(s.rhr.w)} bpm</small>`)}
- ${card('s6','Sleep, last 60 days','Hours actually asleep, not time in bed.',lineSvg(ser('sleepH'),{h:180,col:COL.sleepH,fmt:v=>r1(v)}),'',`<small class="dim">7-day ${fx(s.sleep.w,1)} h · 30-day ${fx(s.sleep.m,1)} h</small>`)}
- ${ss.n?card('s7','Sleep stages',`Minutes per stage for the last ${ss.n} nights. Typical adult share: deep 13–23%, REM 20–25%.`,stagesSvg(ss.D)+`<div class="kpis" style="margin-top:4px"><div class="stat glass"><span>Asleep</span><b>${hmm(ss.asleep)}</b></div><div class="stat glass"><span>Deep</span><b>${Math.round(ss.deepP*100)}<small class="mut" style="font-size:13px"> %</small></b></div><div class="stat glass"><span>REM</span><b>${Math.round(ss.remP*100)}<small class="mut" style="font-size:13px"> %</small></b></div><div class="stat glass"><span>Efficiency</span><b>${Math.round(ss.eff)}<small class="mut" style="font-size:13px"> %</small></b></div></div>`,`You need ${hmm(ss.need)} on average and get ${hmm(ss.asleep)}${ss.need&&ss.asleep<ss.need?`, ${hmm(ss.need-ss.asleep)} short a night`:''}.`):''}
- ${card('s5','Strain, last 60 days','Cardiovascular load for the whole day, 0–21.',lineSvg(ser('strain'),{h:170,col:COL.strain,fmt:v=>r1(v)}),'',`<small class="dim">7-day ${fx(s.strain.w,1)} · 30-day ${fx(s.strain.m,1)}</small>`)}
+ ${mcCard(s)}
+ ${ss.n?card('s7','Sleep stages',`Minutes per stage for the last ${ss.n} nights. Typical adult share: deep 13–23%, REM 20–25%.`,stagesSvg(ss.D)+`<div class="wl-kp"><div class="stat glass"><span>Asleep</span><b>${hmm(ss.asleep)}</b></div><div class="stat glass"><span>Deep</span><b>${Math.round(ss.deepP*100)}<small class="mut" style="font-size:13px"> %</small></b></div><div class="stat glass"><span>REM</span><b>${Math.round(ss.remP*100)}<small class="mut" style="font-size:13px"> %</small></b></div><div class="stat glass"><span>Efficiency</span><b>${Math.round(ss.eff)}<small class="mut" style="font-size:13px"> %</small></b></div></div>`,`You need ${hmm(ss.need)} on average and get ${hmm(ss.asleep)}${ss.need&&ss.asleep<ss.need?`, ${hmm(ss.need-ss.asleep)} short a night`:''}.`):''}
  </div>`}
 
 /* ================= STATISTICS ================= */
@@ -172,15 +225,15 @@ function lagCard(X){const keys=[...X.H.filter(k=>!FEELQ.test(k)),...X.COND.map(c
 function comboCard(X){const keys=[...X.H.filter(k=>!FEELQ.test(k)),...X.COND.map(c=>c[0])],base=mean(X.R.map(r=>r.rec)),out=[];
  for(let a=0;a<keys.length;a++)for(let b=a+1;b<keys.length;b++){const y=[],n=[];for(const r of X.R){if(!isN(r.rec))continue;const va=X.yes(r,keys[a]),vb=X.yes(r,keys[b]);if(va==null||vb==null)continue;(va&&vb?y:n).push(r.rec)}if(y.length<3||n.length<5)continue;const w=welch(y,n);if(w&&w.d<0)out.push({a:keys[a],b:keys[b],...w})}
  const q=bh(out.map(o=>o.p));out.forEach((o,i)=>o.q=q[i]);out.sort((x,y)=>x.d-y.d);
- return card('s6','Combinations that hurt','Pairs of habits or conditions that, when both happen, are followed by lower recovery than all other days.',
-  out.length?`<ul class="list tight one">${out.slice(0,7).map(o=>`<li class="li wl-row2"><div><div>${esc(condLbl(X,o.a))} + ${esc(condLbl(X,o.b)).toLowerCase()}</div><small class="mut">together ${o.ny}× avg ${fx(o.my)} · other days avg ${fx(o.mn)}</small></div><b class="bad">${sg(o.d)}</b>${ev(o.ny+o.nn,o.p)}</li>`).join('')}</ul>`:empty('No harmful pair found yet.'),
+ return card('s12','Combinations that hurt','Pairs of habits or conditions that, when both happen, are followed by lower recovery than all other days.',
+  out.length?`<ul class="list one wl-list">${out.slice(0,7).map((o,_,A)=>`<li class="li wl-row"><div><div>${esc(condLbl(X,o.a))} + ${esc(condLbl(X,o.b)).toLowerCase()}</div><small class="mut">together ${o.ny}×</small></div>${effBar(o.d,Math.max(...A.slice(0,7).map(x=>Math.abs(x.d)),1))}<b class="bad">${sg(o.d)}</b>${ev(o.ny+o.nn,o.p)}</li>`).join('')}</ul>`:empty('No harmful pair found yet.'),
   `${out.length} pairs tested. Testing many pairs finds some by luck: after correcting for that (Benjamini–Hochberg), ${out.filter(o=>o.q<.1).length} pair${out.filter(o=>o.q<.1).length===1?'':'s'} keep a false-discovery rate under 10%. Your average recovery is ${fx(base)}.`)}
 function scanCard(X){const T=['rec','hrv','rhr'],F=['sleepH','deep','rem','bed','debt','cons','pstrain','wkmin','hard','stress','kin','prot','gap','focus'],out=[];
  for(const t of T)for(const f of F){const c=pear(X.R.map(r=>[r[f],r[t]]));if(c.r!=null)out.push({t,f,...c})}
  const q=bh(out.map(o=>o.p));out.forEach((o,i)=>o.q=q[i]);const top=out.filter(o=>o.p<.2).sort((a,b)=>a.p-b.p).slice(0,9);
  const sent=o=>{const[lf,,,step,su]=V[o.f],[lt,ut]=V[o.t],e=o.b*step;return`Each ${su} more ${lf.toLowerCase().replace(' the day before','')}${/day before/.test(lf)?' the day before':''} goes with ${sg(e,ut==='bpm'?1:0)} ${ut==='%'?'points':ut} ${lt.toLowerCase()}.`};
- return card('s6','Hidden patterns','Every sleep, training, food and work signal tested against the next morning’s recovery, HRV and resting HR, ranked by how unlikely the link is to be chance. This is where non-obvious triggers show up.',
-  top.length?`<ul class="list tight one">${top.map(o=>`<li class="li wl-row2"><div><div>${esc(sent(o))}</div><small class="mut">r = ${o.r.toFixed(2)} · ${o.q<.1?'survives the many-tests correction':'may be a fluke of testing many pairs'}</small></div><span></span>${ev(o.n,o.p)}</li>`).join('')}</ul>`:empty('No link stands out yet.'),
+ return card('s12','Hidden patterns','Every sleep, training, food and work signal tested against the next morning’s recovery, HRV and resting HR, ranked by how unlikely the link is to be chance. This is where non-obvious triggers show up.',
+  top.length?`<ul class="list one wl-list">${top.map(o=>{const[lf,,,step,su]=V[o.f],[lt,ut]=V[o.t],e=o.b*step,good=o.t==='rhr'?-e:e,sc=Math.max(...top.map(x=>Math.abs(x.r)));return`<li class="li wl-row"><div><div>${esc(lf)} → ${esc(lt.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))}</div><small class="mut">per ${su} more · ${o.n} days</small></div>${effBar(Math.sign(good)*Math.abs(o.r),sc)}<b class="${good>=0?'okc':'bad'}">${sg(e,ut==='bpm'?1:0)}</b>${ev(o.n,o.p)}</li>`}).join('')}</ul>`:empty('No link stands out yet.'),
   `${out.length} pairs tested with Pearson correlation. Correlation is not cause: a late bedtime and low recovery can both come from a stressful day. Food data covers ${Object.keys(X.ML).length} days, so food links are the least certain.`)}
 function matrixCard(X){const ks=['rec','hrv','rhr','sleepH','deep','rem','eff','bed','debt','resp','skin','pstrain','wkmin','stress','kin','gap'],hs=effects(X,'rec',0,X.H.filter(k=>!FEELQ.test(k))).sort((a,b)=>a.p-b.p).slice(0,6).map(e=>e.k);
  const vars=[...ks.map(k=>({k,l:V[k][0].replace(' the day before',' (prev)'),f:r=>r[k]})),...hs.map(k=>({k,l:jLabel(k),f:r=>r.J&&k in r.J?(r.J[k]?1:0):null}))],n=vars.length,M=[];
@@ -193,7 +246,7 @@ function matrixCard(X){const ks=['rec','hrv','rhr','sleepH','deep','rem','eff','
  return card('s12','Correlation matrix','How every pair of measurements moves together, including your most variable journal habits (bottom rows, 1 = yes). Blue: rise together. Pink: one rises as the other falls. Numbers mark links with |r| ≥ 0.3 and p < 0.05. Click any cell to see its scatter plot.',
   `<div class="wl-mxw"><div style="overflow-x:auto"><svg class="wl-mx" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg></div><div class="wl-mxd">${det||'<p class="mut">Pick a cell to see the days behind it.</p>'}</div></div>`,
   'Measurements from the same night (HRV, resting HR, respiratory rate, skin temp) are both inputs to and parts of WHOOP recovery, so their links with recovery are partly by construction.')}
-function dynCard(X){const R=X.R,wk=WL.ov==='week',key=d=>{if(!wk)return d.slice(0,7);const t=parseYmd(d);t.setDate(t.getDate()-((t.getDay()+6)%7));return ymd(t)},G={};
+function dynCard(X){const R=X.R,wk=WL.ov==='week',key=d=>{if(!wk)return d.slice(0,7);const t=parseYmd(d);t.setDate(t.getDate()-WKO(t));return ymd(t)},G={};
  for(const r of R){const k=key(r.d);(G[k]=G[k]||{h:[],r:[]});if(isN(r.hrv))G[k].h.push(r.hrv);if(isN(r.rhr))G[k].r.push(r.rhr)}
  const ks=Object.keys(G).sort(),pts=f=>ks.map((k,i)=>{const v=G[k][f];return{x:i,y:mean(v),lo:v.length>1?mean(v)-sdv(v)/Math.sqrt(v.length):null,hi:v.length>1?mean(v)+sdv(v)/Math.sqrt(v.length):null,l:wk?'w/c '+dayLbl(k):parseYmd(k+'-01').toLocaleDateString('en-GB',{month:'short',year:'2-digit'})}});
  const HH=X.H.filter(k=>!FEELQ.test(k)),h=WL.ovh&&HH.includes(WL.ovh)?WL.ovh:'',days=R.slice(-90),marks=h?days.filter(r=>r.J&&r.J[h]).map(r=>({x:dIdx(r.d),t:`${dayLbl(r.d)}: ${jLabel(h)}`})):[];
@@ -250,7 +303,7 @@ function weekendCard(X){const rows=[['rec','Recovery',0],['hrv','HRV',0],['rhr',
  return card('s6','Weekdays and weekends','Monday to Friday against Saturday and Sunday (by the morning the score lands on).',`<table class="wl-tb"><thead><tr><th></th><th>Mon–Fri</th><th>Sat–Sun</th><th>Difference</th><th></th></tr></thead><tbody>${out}</tbody></table>`,
   'Difference is weekend minus weekdays; Welch t-test.')}
 function tabStats(X){if(X.R.length<14)return empty('Statistics need about two weeks of WHOOP data.');
- return`<div class="grid wl-grid">${habitCard(X)}${scanCard(X)}${comboCard(X)}${lagCard(X)}${rhythmCard(X)}${bedCard(X)}${sleepRecCard(X)}${strainRecCard(X)}${dynCard(X)}${matrixCard(X)}${fatigueCard(X)}${normCard(X)}${weekdayCard(X)}${weekendCard(X)}</div>`}
+ return`<div class="grid wl-grid">${habitCard(X)}${scanCard(X)}${comboCard(X)}${rhythmCard(X)}${normCard(X)}${weekdayCard(X)}</div>`}
 
 /* ================= tabs that arrive later ================= */
 const soon=(t,list)=>`<div class="grid wl-grid"><section class="card wlc s12 wl-soon"><h2>${t}</h2><p class="wl-what">This tab is being built and lands in the next update. It will hold:</p><ul class="wl-ul">${list.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>`;
@@ -286,10 +339,7 @@ function tomorrowCard(X){const m=recModel(X);if(!m)return card('s7','Tomorrow’
  const x=tomorrowX(X),p=clampR(m.M.f(x)),lo=clampR(p-1.28*m.rmse),hi=clampR(p+1.28*m.rmse),beats=m.mae<m.maeB-.5;
  const opts=[6,7,8,9].map(h=>{const v=clampR(m.M.f(tomorrowX(X,{sleepH:h})));return`<div class="wl-opt"><small class="mut">${h} h sleep</small><b style="color:${recCol(v)}">${Math.round(v)}%</b></div>`}).join('');
  return card('s7','Tomorrow’s recovery',`Your personal model's forecast if tonight looks like your last week: ${fx(x[0],1)} h asleep, asleep at ${hh(x[1]%24)}, after today's strain of ${fx(x[2],1)}.`,
-  `<div class="row" style="gap:20px;flex-wrap:nowrap"><div class="recov ${recZone(p)}">${ringSvg(p/100,118,'',`${Math.round(p)}<small style="font-size:12px">%</small>`)}</div><div class="sp"><div style="font-size:15px">Likely between <b>${Math.round(lo)}%</b> and <b>${Math.round(hi)}%</b> (80% range).</div><small class="mut">How it would change with tonight's sleep:</small><div class="wl-opts">${opts}</div></div></div>
-  <ul class="list tight one"><li class="li"><span class="sp">This model's typical miss</span><b>± ${fx(m.mae)} points</b></li><li class="li"><span class="sp">Guessing your average every day</span><b>± ${fx(m.maeB)} points</b></li><li class="li"><span class="sp">Guessing yesterday's score</span><b>± ${fx(m.maeN)} points</b></li></ul>
-  <p style="margin:0;font-size:14px" class="${beats?'':'bad'}">${beats?(m.maeB-m.mae<3?`Only ${fx(m.maeB-m.mae,1)} points better than guessing your average: recovery depends a lot on things Astra cannot see yet. More journal days will help.`:`The model beats plain guessing by ${fx(m.maeB-m.mae,1)} points a day.`):'The model does not beat guessing your average yet. Treat the number as a rough sketch.'}</p>`,
-  `Ridge regression on ${m.n} days: sleep, bedtime, strain the day before, recovery the day before, and high-stress work time. Errors are leave-one-out: each day is predicted by a model that never saw it. Today's strain is still counting until you sleep.`)}
+  `<div class="row" style="gap:20px;flex-wrap:nowrap"><div class="recov ${recZone(p)}">${ringSvg(p/100,118,'',`${Math.round(p)}<small style="font-size:12px">%</small>`)}</div><div class="sp"><div style="font-size:15px">Likely between <b>${Math.round(lo)}%</b> and <b>${Math.round(hi)}%</b> (80% range).</div><small class="mut">How it would change with tonight's sleep:</small><div class="wl-opts">${opts}</div></div></div>`,'')}
 function hrvFcCard(X){const R=X.R.filter(r=>r.d>=addD(td,-120)),f=k=>holt(R.map(r=>r[k])),H=f('hrv'),Rr=f('rhr');if(!H||!Rr)return'';const tail=k=>X.R.slice(-28).filter(r=>isN(r[k])).map(r=>({x:dIdx(r.d),y:r[k],l:dayLbl(r.d)})),fc=(F)=>F.out.map(o=>({x:o.k,y:o.y,lo:o.lo,hi:o.hi,l:dayLbl(addD(td,o.k))}));
  const ch=(k,F,col,nm)=>multiSvg([{pts:tail(k),col},{pts:[...tail(k).slice(-1),...fc(F)],col,dash:1,gap:false}],{h:150,w:520,xlab:[{x:tail(k)[0].x,t:tail(k)[0].l},{x:0,t:'today'},{x:7,t:dayLbl(addD(td,7))}]});
  return card('s5','HRV and resting HR, next 7 days','Dashed line: the most likely path. Band: 80% range.',
@@ -299,8 +349,7 @@ function needCard(X){const L=X.last,P=X.R.map(r=>[r.pstrain,r.need]),c=pear(P),m
  const needNow=c.r!=null&&isN(todayS)?c.a+c.b*todayS:mean(X.R.slice(-14).map(r=>r.need)),debt=L.debt||0;
  let green=null;if(m){const b=m.M.coef[0];if(b>.5){const x=tomorrowX(X);green=(67-m.M.f(x))/b+x[0];if(green<5||green>11)green=null}}
  return card('s5','Sleep you need tonight','How long WHOOP is likely to ask you to sleep, and how long your own data says it takes to wake up green.',
-  `<div class="kpis"><div class="stat glass"><span>WHOOP's likely ask</span><b>${hmm(needNow+debt*0)}</b><small class="mut">plus ${hmm(debt)} debt</small></div><div class="stat glass"><span>For a green morning</span><b>${green?fx(green,1):'—'}<small class="mut" style="font-size:13px"> h</small></b><small class="mut">${green?'per your model':'no reliable answer'}</small></div></div>`,
-  `WHOOP's need grows with strain: here each strain point added ${c.r!=null?hmm(c.b):'—'} on average (${c.n} days). The green estimate solves your recovery model for 67%; ${m?`it assumes sleep's effect is linear (${sg(m.M.coef[0],1)} points per hour), which flattens past about 9 h.`:''}`)}
+  `<div class="kpis"><div class="stat glass"><span>WHOOP's likely ask</span><b>${hmm(needNow+debt*0)}</b><small class="mut">plus ${hmm(debt)} debt</small></div><div class="stat glass"><span>For a green morning</span><b>${green?fx(green,1):'—'}<small class="mut" style="font-size:13px"> h</small></b><small class="mut">${green?'per your model':'no reliable answer'}</small></div></div>`)}
 function fatigueFcCard(X){const Ls=loadSeries(X),l=Ls[Ls.length-1];if(!l||!isN(l.atl))return'';const usual=mean(X.R.slice(-28).map(r=>r.strain))||10,sc=[['Rest days',6],['Your usual',usual],['Hard days',16]];
  const proj=s=>{let a=l.atl,c=l.ctl;const o=[];for(let k=1;k<=14;k++){a+=2/8*(s-a);c+=2/43*(s-c);o.push({x:k,y:c-a})}return o};
  const pts=[...Ls.slice(-21).filter(x=>isN(x.tsb)).map(x=>({x:dIdx(x.d),y:x.tsb,l:dayLbl(x.d)}))];
@@ -329,7 +378,7 @@ function trendCard(X){const W=56,H=30,R=X.R.filter(r=>r.d>addD(td,-W)),ks=[['hrv
  return card('s5','Where your trends lead',`Straight-line trend of the last 8 weeks (${R.length} days with data), and where it would land in 30 days if it held.`,
   `${chart?`<div><small class="mut">HRV and its 30-day projection (band: 80% range of the trend line)</small>${chart}</div>`:''}<table class="wl-tb"><thead><tr><th></th><th>Last 7 days</th><th>Trend</th><th>In 30 days</th><th></th></tr></thead><tbody>${rows}</tbody></table>`,
   'Short windows exaggerate trends: a recovery from illness or a new routine looks like a steep line that will not continue. Read this as direction, not destination. Values are clipped to realistic ranges.')}
-let tabPred=X=>`<div class="grid wl-grid">${tomorrowCard(X)}${needCard(X)}${illCard(X)}${strainCard(X)}${fatigueFcCard(X)}${hrvFcCard(X)}${trendCard(X)}</div>`;
+let tabPred=X=>`<div class="grid wl-grid">${tomorrowCard(X)}${needCard(X)}</div>`;
 
 /* ================= ADVICE ================= */
 function sleepPlan(X){const R30=X.R.slice(-30),need=mean(R30.map(r=>r.need)),debt=X.last.debt||0,over=mean(R30.map(r=>isN(r.inBed)?r.inBed:null)),wakes=R30.filter(r=>r.dow>=1&&r.dow<=5).map(r=>r.wake),wake=qnt(wakes.length?wakes:R30.map(r=>r.wake),.5);
@@ -420,7 +469,7 @@ function weekCard(X){const a=X.R.slice(-7),b=X.R.slice(-14,-7);if(a.length<5||b.
  const scr=X.R.slice(-7).filter(r=>r.J&&r.J[X.H.find(k=>/screen device in bed/i.test(k))]).length;if(scr>=3)rec.push(`Screens in bed on ${scr} of 7 nights; it is one of your costliest habits in the data.`);
  if(!rec.length)rec.push('A steady week. Keep the same sleep window and repeat it.');
  return card('s5','Weekly review','The last 7 days against the 7 before, and what to change next week.',`<table class="wl-tb"><thead><tr><th></th><th>Week before</th><th>This week</th><th>Change</th></tr></thead><tbody>${rows}</tbody></table><ul class="wl-ol">${rec.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`)}
-let tabAdv=X=>`<div class="grid wl-grid">${planCard(X)}${sleepPlanCard(X)}${caseCard(X)}${topCard(X)}${blindCard(X)}${mealCard(X)}${chronoCard(X)}${weekCard(X)}</div>`;
+let tabAdv=X=>`<div class="grid wl-grid">${topCard(X)}${chronoCard(X)}${weekCard(X)}</div>`;
 
 /* ================= MATH ================= */
 function fpVals(X,R){const med=k=>qnt(R.map(r=>r[k]),.5),A=k=>R.map(r=>r[k]).filter(isN),sl=mean(A('sleepH')),hv=A('hrv'),m=recModel(X),sb=strainBins(X).P;
@@ -540,14 +589,16 @@ tabMath=X=>`<div class="grid wl-grid">${fingerprintCard(X)}${playCard(X)}${evide
 /* ================= page ================= */
 function view(){const X=data();
  if(!X.R.length)return page('WHOOP','',`<div class="grid"><div class="card s12">${whoopHtml(true)}</div></div>`);
- const t=TABS.some(x=>x[0]===WL.tab)?WL.tab:'main',body={main:tabMain,stats:tabStats,pred:tabPred,adv:tabAdv,math:tabMath}[t](X);
- const sub={main:'What WHOOP measured, as it measured it.',stats:'Patterns Astra finds in your WHOOP, journal, training and food data. Every inferred number shows how many days it rests on.',pred:'What is likely to happen next, with honest error bars.',adv:'What to do, and why, from your own data.',math:'The models behind the advice, and a playground to test changes.'}[t];
+ if(WL.tab==='pred'||WL.tab==='adv')WL.tab='misc';const t=TABS.some(x=>x[0]===WL.tab)?WL.tab:'main',body={main:tabMain,stats:tabStats,misc:X=>tabPred(X).replace(/<\/div>$/,'')+tabAdv(X).replace(/^<div class="grid wl-grid">/,''),math:tabMath}[t](X);
+ const sub={main:'What WHOOP measured, as it measured it.',stats:'Patterns Astra finds in your WHOOP, journal, training and food data. Every inferred number shows how many days it rests on.',misc:'Forecasts for tonight and tomorrow, and what to change.',adv:'What to do, and why, from your own data.',math:'The models behind the advice, and a playground to test changes.'}[t];
  return`<div class="ph wl-ph"><div class="sp"><h1>WHOOP</h1><p class="mut">${sub}</p></div><nav class="seg wl-tabs" aria-label="WHOOP sections">${TABS.map(([k,l])=>`<button type="button" class="${k===t?'on':''}" data-act="wltab" data-t="${k}" aria-current="${k===t?'page':'false'}">${l}</button>`).join('')}</nav></div><div class="wl-body" data-tab="${t}">${body}</div>`}
 VIEWS.whoop=()=>{try{return view()}catch(e){console.error('WHOOP lab failed',e);return page('WHOOP','Something in the WHOOP lab failed to render. The error is in the console (press `).',`<div class="grid"><div class="card s12">${whoopHtml(true)}</div></div>`)}};
 
 /* ================= actions ================= */
 const rerender=()=>{if(cur==='whoop'){const y=scrollY;route();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}};
 Object.assign(ACT,{
+ wlmcs:a=>{const k=a.dataset.k;WL.mch.has(k)?WL.mch.delete(k):WL.mch.add(k);store.set('astra.wmch',[...WL.mch]);a.classList.toggle('off',WL.mch.has(k));const g=document.querySelector(`g[data-mk="${k}"]`);if(g)g.style.display=WL.mch.has(k)?'none':''},
+ wlvo2:()=>vo2Modal(),wlvo2o:()=>vo2Dlg(1),wlvo2e:a=>vo2Modal((S.vo2||[]).find(x=>x.date===a.dataset.d)),wlvo2d:a=>{const x=(S.vo2||[]).find(y=>y.date===a.dataset.d);if(!x)return;confirmBox('Delete VO2max entry?',`${r1(+x.v)} on ${dayLbl(x.date)}`).then(ok=>{if(!ok)return;S.vo2=S.vo2.filter(y=>y!==x);log('Deleted VO2max '+dayLbl(x.date),'health');save();paintBody();const o=document.getElementById('wl-vo2d');if(o&&!vo2S().length)o.remove();else vo2Dlg()})},
  wltab:a=>{WL.tab=a.dataset.t;store.set('astra.wtab',WL.tab);route();scrollTo(0,0)},
  wlset:a=>{const k=a.dataset.k,v=a.dataset.v;WL[k]=/^-?\d+$/.test(v)?+v:v;rerender()},
  wlmx:a=>{WL.mx=[+a.dataset.i,+a.dataset.j];rerender()},
@@ -562,6 +613,11 @@ document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!e
 
 /* ================= styles ================= */
 const css=`
+.wl-rings{gap:28px;align-items:center;flex-wrap:wrap}.wl-ring{display:flex;flex-direction:column;align-items:center;gap:8px}.wl-rg{position:relative;width:124px;height:124px}.wl-rg svg{transform:rotate(-90deg);display:block}.wl-rg b{position:absolute;inset:0;display:grid;place-content:center;font-weight:300;font-size:30px;letter-spacing:-.03em}.wl-rg b small{font-size:13px;color:var(--mut);margin-left:1px;display:inline}.wl-ring>span{font-size:13px;color:var(--mut)}.wl-imp{margin-left:auto;align-self:flex-start}
+.wl-kp{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wl-kp .stat{min-height:0;padding:9px 14px;flex:0 0 auto;border-radius:14px;gap:4px}.wl-kp .stat b{font-size:22px}
+.wl-mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.wl-mchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--bd,rgba(255,255,255,.12));background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.wl-mchip i{width:9px;height:9px;border-radius:50%}.wl-mchip.off{opacity:.38}.wl-mchip.off i{background:transparent!important;outline:1px solid var(--mut)}.wl-mchip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wl-mc{position:relative;touch-action:pan-y}.wl-mline{stroke:var(--mut);stroke-opacity:.5;stroke-dasharray:3 3}.wl-mtip{position:absolute;top:8px;min-width:150px;padding:9px 11px;border-radius:12px;background:var(--s3,#1c1f26);border:1px solid var(--bd,rgba(255,255,255,.12));font-size:13px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}.wl-mtip b{display:block;margin-bottom:4px;font-weight:500}.wl-mtip div{display:flex;align-items:center;gap:6px}.wl-mtip i{width:8px;height:8px;border-radius:50%}.wl-mtip span{margin-left:auto;padding-left:12px}
+
 .wl-ph{align-items:end}
 .wl-tabs{padding:4px}.wl-tabs button{padding:8px 16px;font-size:14px}
 .wl-grid{align-items:start}
@@ -570,6 +626,14 @@ const css=`
 .wl-what{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5;max-width:78ch}
 .wl-foot{display:block;color:var(--dim);font-size:12px;line-height:1.5;max-width:90ch}
 .wl-hero{gap:16px}
+.wl-kgw{container-type:inline-size}.wl-kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+@container (min-width:760px){.wl-kg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container (min-width:1450px){.wl-kg{grid-template-columns:repeat(11,minmax(0,1fr))}}
+.wl-kt{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:6px;padding:12px 11px;border-radius:14px;background:var(--s2,rgba(255,255,255,.04));border:1px solid var(--bd,var(--line));text-align:left;color:inherit;font:inherit;min-width:0}
+.wl-kt>span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-kt>b{font-weight:300;font-size:26px;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl-kt>b small{font-size:12px;color:var(--mut);letter-spacing:0}
+.wl-kt>small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-ktb{cursor:pointer}.wl-ktb:hover{border-color:var(--acc)}
 .wl-ev{display:inline-flex;align-items:flex-end;gap:2px;font-size:12px;color:var(--mut);white-space:nowrap;line-height:1}
 .wl-ev i{display:inline-block;width:3px;border-radius:2px;background:var(--line)}
 .wl-ev i:nth-child(1){height:5px}.wl-ev i:nth-child(2){height:8px}.wl-ev i:nth-child(3){height:11px;margin-right:6px}
@@ -650,6 +714,6 @@ const css=`
 `;
 const st=document.createElement('style');st.id='wl-css';st.textContent=css;document.head.append(st);
 
-window.WLAB={WL,data,effects,build:()=>{CACHE=null;return data()}};
+window.WLAB={mc:mcMove,mcx:mcLeave,WL,data,effects,build:()=>{CACHE=null;return data()}};
 if(cur==='whoop')route();
 }).toString()+')()');

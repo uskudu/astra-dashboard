@@ -15,3 +15,4 @@ parts.push(h.slice(i)); h = parts.join('');
 fs.writeFileSync(path.join(dir, 'index.html'), h);
 const lp = path.join(dir, 'whoop-lab.js'), l0 = fs.readFileSync(lp, 'utf8'), l1 = await js(l0); fs.writeFileSync(lp, l1);
 console.log(`index ${before} -> ${h.length}, whoop-lab ${l0.length} -> ${l1.length}`);
+for (const f of ['pipelines.js','insights.js']) { const pp = path.join(dir, f); if (fs.existsSync(pp)) { const p0 = fs.readFileSync(pp, 'utf8'), p1 = await js(p0); fs.writeFileSync(pp, p1); console.log(`${f} ${p0.length} -> ${p1.length}`); } }
